@@ -1,0 +1,55 @@
+# Bin Kuşak — Tasarım belgesi
+
+## Vizyon
+Oyuncu bir halkın 72.000 yıllık serüveninde kural koyan iradedir, ama tanrı değildir. Toplum onsuz da yaşar,
+çoğalır, kavga eder ve karar verir. Oyuncunun koyduğu kural ancak devletin gücü ve toplumun desteği kadar işler.
+Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih yaşamak ve bedellerini görmektir.
+
+## Tur ve zaman
+- 50 tur, 8 çağ: Ateş, Tohum, Bilgelik, ... , Ağ Çağı. Takvim `CAL` dizisinde; bir tur 10.000 yıldan 20 yıla kadar kısalır.
+- Çağ geçişi bilgi birikimine (B) ve takvime bağlı; takvimin en çok bir-iki tur önüne geçilebilir.
+- Bazı kanunlar çağ başında henüz mümkün değildir (`LAG`: ör. kömürlü sanayi, anayasa, kadın erkek eşitliği).
+
+## Oyuncunun yapabildikleri (turda en çok birer tane)
+1. **Kurucu soru ya da sarsıntıya karar** (ya da topluma bırakmak). Kurucu sorular 13 tema altında yapısal sorulardır
+   (iş birliği, ölçek, miras, meşruluk, seçkinler, aile, emek, bilgi...). Kararın etkisi kalıcıdır, ama toplumun ağırlığı
+   ters yöndeyse yarım uygulanır.
+2. **Ana kural koymak**: 8 alandan birinde (geçim, yönetim, inanç, paylaşım, doğa, sınır, haklar, hizmetler).
+   En çok 4 ana kural; toplum bunları kendisi değiştiremez ama uygulamaya direnebilir. Uygulanma çok düşerse kural kâğıtta kalır ve düşer.
+3. **Dış adım**: yerleşme, armağan, ticaret, ittifak, savaş, barış.
+4. **Ülkü** (6. turda; değiştirilebilir): oyunun sonunda dört felsefi bakışla (Bentham, Rawls, Mill, İbn Haldun) değerlendirilir.
+5. Hiçbir şey yapmamak: `»` düğmesi önemli bir olay olana kadar zamanı akıtır.
+
+## Toplumun kendiliğinden yaptıkları
+- Dört grubun güç dengesine göre soruları çözer, kanunları değiştirir (modern çağda daha hızlı).
+- Kalabalıklaşınca yayılır, ticaret yapar, bazen savaş açar.
+- İktidar el değiştirir (risk ilk 200 yılda artar), seçkinler birikir, salgın ve iklim krizleri gelir.
+- Demokrasi yoksulluk, eşitsizlik, savaş ve seçkin çekişmesiyle yıkılabilir; refah ve okul korur.
+- Komşular zayıf devleti fethedebilir; haraç dönemi sonra biter.
+- Zorla çalıştırma (kölelik, borç köleliği, toprağa bağlılık) tarım imparatorluklarında artar, sanayiyle azalır.
+
+## Tarihle karşılaştırma (oyuncusuz 2.000 tarih, son ayar)
+| Ölçüt | Oyunda | Tarihte | Kaynak |
+|---|---|---|---|
+| Yönetimin ömrü | ortalama 209, ortanca 175 yıl | ortalama ~220 yıl (41 imparatorluk); en sık ~200 yıl (324 devlet) | Arbesman 2011; Scheffer ve ark. 2023 |
+| Demokrasi payı | 1890 %15, 1955 %23, 1995 %42 | 1900 öncesi <%10; 2000 civarı ~%50 | Boix, Miller, Rosato; Polity |
+| Kadın erkek tam yasal eşitlik | 1995 %2 | 2022'de 190 ekonominin 14'ü | Dünya Bankası WBL 2023 |
+| Eşitsizlik | avcı 12, ilk çiftçi 17, imparatorluk ~72 (oyun puanı) | Gini: avcı 0,17, bahçeci 0,27, çiftçi 0,35 | Kohler ve ark. 2017 |
+| Avcı nüfus yoğunluğu | km² başına ~0,14 | 0,01–1 | genel |
+
+## Bilinen sapmalar ve doğrulanmamış noktalar
+- 1890'da demokrasi biraz fazla, 1990'larda biraz az.
+- Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%85) oranları için karşılaştırılabilir veri bulunamadı.
+- Özgür olmayanların nüfus payı (imparatorluklarda %12–17) tahmindir.
+- 2026 sonrası varsayımdır.
+- Kurucu soru notlarındaki ölçümler Aralık 2026’da yayımlanmış kaynaklarla karşılaştırıldı (`SRCQ`). Sarsıntı notları genel tarih bilgisidir; kaynak listesine ayrıca eklenmedi.
+- Ayarlar tarihe bakılarak yapıldı; benzerlik öngörü gücü kanıtı değildir.
+
+## Tasarım geçmişi (kullanıcı geri bildirimleri)
+1. Tur özeti, başlangıç yeri seçimi eklendi.
+2. Değişikliğe onay, geri alma; çağı geçen kuralların kapanması.
+3. Parametre sayısı 12'den 8'e indi; kademeli açılan alanlar ve rehber.
+4. "Devlet yeterli" sözünün sonradan bozulması düzeltildi.
+5. Anekdot kararlar kaldırıldı, araştırmaya dayalı kurucu sorular geldi.
+6. Toplum kendi kendine yürüyor, oyuncu ana kural koyuyor.
+7. Model tarihe göre sertleştirildi: demokrasinin yıkılması, fetih, zorla çalıştırma, ataerkillik, sınırda geçim.

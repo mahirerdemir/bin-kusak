@@ -1,0 +1,12 @@
+{
+  "name": "bin-kusak",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node tests/sim.cjs 60",
+    "tarih": "node build.mjs && node tests/hind.cjs 1000",
+    "oyna": "node build.mjs && python tests/play.py",
+    "eski": "node build.mjs && python tests/eski.py"
+  }
+}

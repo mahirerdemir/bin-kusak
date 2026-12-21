@@ -1,0 +1,4 @@
+dist/
+tests/ekran/
+node_modules/
+__pycache__/
