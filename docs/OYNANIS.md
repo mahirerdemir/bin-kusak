@@ -22,7 +22,7 @@ Başarı ölçütü: çok satmak değil, **hayran kitlesinin bağlılığı** (o
 
 ## 3. Yol haritası
 
-Aralık 2026: sekiz maddenin hepsi ilk sürümüyle uygulandı (isimler `src/names.js`, geri dönüş `fbLine` `src/u3.js`, kronik/kart/dünya kodu/bedel/ses/paket `src/u5.js`, harita `src/map.js`). Sıradaki iş: 3–5 kişilik dışarıdan oyuncu testi ve bulgulara göre ayar.
+Aralık 2026: sekiz maddenin hepsi ilk sürümüyle uygulandı (isimler `src/names.js`, geri dönüş `fbLine` `src/u3.js`, kronik/kart/dünya kodu/bedel/ses/paket `src/u5.js`, harita `src/map.js`). Sıradaki iş: 3–5 kişilik dışarıdan oyuncu testi ve bulgulara göre ayar. Ertelenenler: commit geçmişinden kullanıcı adının temizlenmesi ve kısa alan adı (binkusak.com gibi).
 
 
 1. **İsimli tarih (apofeni):** Hanedan ve yönetici adları, dört grubun önde gelen kişileri, komşu hükümdarları. Olaylar bu kişiler üzerinden anlatılır ("Hanedanın dördüncü kuşağı..."). Modele değişken eklemez, yalnız anlatım katmanı. *İlişkili ihtiyaç: özerklik, apofeni.*

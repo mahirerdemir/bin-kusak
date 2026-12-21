@@ -19,7 +19,7 @@ Net bir zafer yoktur; oyuncu bir **ülkü** (kendi zafer tanımı) seçer. Ayrı
 - Değişikliğe onay adımı, geri alma ve tur özeti zorunlu. Arayüz telefonda (390 px) da rahat kullanılmalı.
 
 ## Yapı
-Derleme adımı ve kütüphane yok: düz HTML, CSS ve JavaScript. Yazı tipleri Google Fonts'tan (Gabarito, Figtree).
+Derleme adımı ve kütüphane yok: düz HTML, CSS ve JavaScript. `build.mjs` her derlemede betiklere `?v=` sürümü ekler (önbellek eski kodu tutmasın) ve sağ alttaki sürüm etiketine (`#surum`) derleme tarihini ve commit kısaltmasını yazar. Yazı tipleri Google Fonts'tan (Gabarito, Figtree).
 `src/` parçaları `node build.mjs` ile `dist/` klasörüne birleşir. **Yalnızca `src/` düzenlenir, `dist/` üretilir.**
 
 | dist dosyası | src parçaları | İçerik |
