@@ -13,3 +13,4 @@
        CLAUDE.md ve docs klasörünü oku, npm test çalıştır, sonra bana durumu özetle.
 
 Oyunu açmak için: `node build.mjs`, ardından `dist\index.html` dosyasına çift tıklayın.
+
