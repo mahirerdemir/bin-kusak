@@ -160,11 +160,11 @@ const AIMS=[['adil','Adil toplum','En yoksulun da karnı tok, başı dik olsun',
 
 // Oyuncusuz sınamanın sonucu (hind.js ile üretilir, model değişince elle güncellenir) ve dayanılan kaynaklar
 const HIND={n:'2.000',r:[
- ['Yönetimin ömrü','Ortalama 209, ortanca 175 yıl','41 imparatorlukta ortalama 220 yıl, 324 devlette en sık yaklaşık 200 yıl'],
- ['Demokrasi','1890’da %15, 1955’te %23, 1995’te %42','1900 öncesinde %10’un altında, 1960-1990 arasında %30-40, 2000’de yaklaşık %50'],
- ['Demokrasi yıkılışı','Toplumların %85’inde en az bir kez','Yoksul ülkede sık, zengin ülkede çok nadir. Oyunda da geçim ve okul korur'],
+ ['Yönetimin ömrü','Ortalama 209, ortanca 170 yıl','41 imparatorlukta ortalama 220 yıl, 324 devlette en sık yaklaşık 200 yıl'],
+ ['Demokrasi','1890’da %6, 1955’te %22, 1995’te %48','1900 öncesinde %10’un altında, 1960-1990 arasında %30-40, 2000’de yaklaşık %50'],
+ ['Demokrasi yıkılışı','Toplumların %78’inde en az bir kez','Yoksul ülkede sık, zengin ülkede çok nadir. Oyunda da geçim ve okul korur'],
  ['Fetih','Toplumların %68’i en az bir kez fethedildi','Doğrudan karşılaştırılabilecek bir oran bulamadık'],
- ['Kadın erkek tam eşitlik','1995’te %2','2022’de 190 ekonominin 14’ü, yani %7'],
+ ['Kadın erkek tam eşitlik','1995’te %8','2022’de 190 ekonominin 14’ü, yani %7'],
  ['Özgür olmayanlar','İmparatorluk çağında nüfusun yaklaşık %12-17’si, sanayiyle birlikte azalır','Kölelik yakın dönem toplum kayıtlarında Afrika’da %80, Akdeniz çevresinde %61, Güney Amerika’da %27 oranında görülür. Nüfus payı için genel bir ölçüm yok'],
  ['Eşitsizlik','Avcıda 12, ilk çiftçide 17, imparatorlukta 72 (0-100 oyun puanı)','Ev büyüklüğü Gini ortancası: avcıda 0,17, bahçecide 0,27, çiftçide 0,35. Yön aynı, ölçekler farklı'],
  ['Avcı nüfusu','km² başına 0,14 kişi','0,01 ile 1 arası, çevreye göre değişir']]};

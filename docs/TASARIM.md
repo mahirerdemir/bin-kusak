@@ -31,15 +31,17 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 ## Tarihle karşılaştırma (oyuncusuz 2.000 tarih, son ayar)
 | Ölçüt | Oyunda | Tarihte | Kaynak |
 |---|---|---|---|
-| Yönetimin ömrü | ortalama 209, ortanca 175 yıl | ortalama ~220 yıl (41 imparatorluk); en sık ~200 yıl (324 devlet) | Arbesman 2011; Scheffer ve ark. 2023 |
-| Demokrasi payı | 1890 %15, 1955 %23, 1995 %42 | 1900 öncesi <%10; 2000 civarı ~%50 | Boix, Miller, Rosato; Polity |
-| Kadın erkek tam yasal eşitlik | 1995 %2 | 2022'de 190 ekonominin 14'ü | Dünya Bankası WBL 2023 |
+| Yönetimin ömrü | ortalama 209, ortanca 170 yıl | ortalama ~220 yıl (41 imparatorluk); en sık ~200 yıl (324 devlet) | Arbesman 2011; Scheffer ve ark. 2023 |
+| Demokrasi payı | 1890 %6, 1955 %22, 1995 %48 | 1900 öncesi <%10 (BMR 2013: 1800-1899 örnekleminde ülkelerin %90'dan fazlası demokrasi değil); 1960-1990 %30-40; 2000 civarı ~%50 | Boix, Miller, Rosato; Polity |
+| Kadın erkek tam yasal eşitlik | 1995 %8 | 2022'de 190 ekonominin 14'ü | Dünya Bankası WBL 2023 |
 | Eşitsizlik | avcı 12, ilk çiftçi 17, imparatorluk ~72 (oyun puanı) | Gini: avcı 0,17, bahçeci 0,27, çiftçi 0,35 | Kohler ve ark. 2017 |
 | Avcı nüfus yoğunluğu | km² başına ~0,14 | 0,01–1 | genel |
 
 ## Bilinen sapmalar ve doğrulanmamış noktalar
-- 1890'da demokrasi biraz fazla, 1990'larda biraz az.
-- Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%85) oranları için karşılaştırılabilir veri bulunamadı.
+- 1955'te demokrasi payı düşük (%22, tarihte %30-40): sanayi çağında rejim neredeyse yalnızca çöküşle değişiyor, barışçıl geçiş ve sömürgelerin bağımsızlığı modelde yok.
+- Kadın erkek tam eşitlik 1995'te %8: tarihte 2022'de bile %7. Erken geliyor.
+- Sanayi çağında nüfus toprağın beslediğinin ortanca 1,2-1,6 katı (fazlası dışarıdan); verim artışı (`YLD`) FAO tahıl verimi eğilimine göre kaba ayardır.
+- Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%78) oranları için karşılaştırılabilir veri bulunamadı.
 - Özgür olmayanların nüfus payı (imparatorluklarda %12–17) tahmindir.
 - 2026 sonrası varsayımdır.
 - Kurucu soru notlarındaki ölçümler Aralık 2026’da yayımlanmış kaynaklarla karşılaştırıldı (`SRCQ`). Sarsıntı notları genel tarih bilgisidir; kaynak listesine ayrıca eklenmedi.
