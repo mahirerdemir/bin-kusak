@@ -92,7 +92,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id=='ff')next(1);else if(b.id=='evb')open({t:'dil'});else if(D.birak){s.pick=null;draft=null;shut();hud();save();toast('Karar topluma bırakıldı.')}
  else if(D.free){delete s.guard[D.free];draft=null;shut();hud();save();toast('Bu alanı artık toplum düzenleyecek.')}
  else if(D.kay){shut();open({t:'kay'})}else if(D.nasil||b.id=='zhelp'){shut();open({t:'nasil'})}
- else if(D.tab){if(view?.t=='fikir')s.sawI=Object.keys(s.ideas);if(D.tab=='fikir'&&s.co)s.co.fikir=1;shut();open({t:D.tab});hud();save()}else if(b.id=='rtog'){UI.rc=!(UI.rc??false);uiSave();hud()}else if(b.id=='dtog'){UI.dc=!(UI.dc??false);uiSave();hud()}else if(b.id=='ftog'){UI.fc=!(UI.fc??innerWidth<=560);uiSave();hud()}
+ else if(D.tab){if(view?.t=='fikir')s.sawI=Object.keys(s.ideas);if(D.tab=='fikir'&&s.co)s.co.fikir=1;shut();open({t:D.tab});hud();save()}else if(b.id=='rtog'){UI[pk('rc')]=!pc('rc');uiSave();hud()}else if(b.id=='dtog'){UI[pk('dc')]=!pc('dc');uiSave();hud()}else if(b.id=='ftog'){UI.fc=!(UI.fc??innerWidth<=560);uiSave();hud()}
  else if(b.id=='yeni'){shut();neu()}
  else if(b.id=='kcopy'){navigator.clipboard.writeText(kod()).then(()=>b.textContent='Kopyalandı',()=>{$('kout').select();b.textContent='Seçildi, Ctrl+C ile kopyalayın'})}
  else if(b.id=='kdown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kod()],{type:'text/plain'}));a.download='bin-kusak-'+s.ad.replace(/[^\wçğıöşüÇĞİÖŞÜ]+/g,'-')+'-'+String(YEARS[s.t]??'son').replace(/-/g,'MO')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
