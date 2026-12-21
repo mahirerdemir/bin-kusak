@@ -5,5 +5,8 @@ mkdirSync('dist',{recursive:true});
 J('model.js',['m1.js','worldgen.js','names.js','m2.js']);
 J('events.js',['shocks.js','qs.js']);
 J('ui.js',['u1.js','p_draw.js','u2.js','p_chart.js','u3.js','u5.js','p_inp.js','u4.js']);
-for(const f of['data.js','map.js','index.html'])copyFileSync('src/'+f,'dist/'+f);
+for(const f of['data.js','map.js'])copyFileSync('src/'+f,'dist/'+f);
+// Tarayıcı önbelleği eski kodu tutmasın: her derlemede betiklere sürüm eklenir.
+const v=Date.now().toString(36);
+w('dist/index.html',r('src/index.html','utf8').replace(/<script src="([a-z]+\.js)"><\/script>/g,(m,f)=>`<script src="${f}?v=${v}"></script>`).replace('<head>','<head><meta http-equiv="Cache-Control" content="no-cache">'));
 console.log('dist/ hazır: index.html dosyasını tarayıcıda açın');
