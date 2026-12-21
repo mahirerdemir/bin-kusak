@@ -50,6 +50,13 @@ Komşu olaylarında (`shocks.js` sonundaki `nb` listesi) olayın geldiği komşu
 Çekiliş (`draw`): her oyun başında Ateş Çağı sonrası soruların %30u gündemden çıkar (`s.evw`), yanıtlanan soru iki çağ dönmez, soru kalmazsa komşu olayı ya da `sakin` tur gelir.
 Yeni kanun, soru ya da sarsıntı eklemek için çoğu zaman yalnızca `src/data.js`, `src/qs.js` ya da `src/shocks.js` değişir.
 
+## Çalışma düzeni: tek kaynak GitHub
+Bu projenin tek doğru kaynağı GitHub'daki `main` dalıdır (`mahirerdemir/bin-kusak`). Kullanıcı projeye farklı yerlerden
+(PC'de Claude Code, telefonda Claude sohbeti) müdahale eder; geçerli olan her zaman GitHub'ın son halidir.
+- İşe başlamadan önce `git pull` ile `main`'in son halini al. Yerelde gönderilmemiş eski değişiklik varsa GitHub'dakinin üstüne yazma; önce kullanıcıya sor.
+- Her iş biriminden sonra `npm test` geçince commit at ve hemen `main`'e gönder (`git push`). Gönderilmemiş iş bırakma.
+- Çakışma olursa GitHub'daki hali esas al, kendi değişikliğini onun üstüne yeniden uygula.
+
 ## Komutlar
 ```
 npm run build    # dist/ üret
