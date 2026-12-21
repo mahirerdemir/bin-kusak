@@ -8,5 +8,5 @@ function frame(now){const t=calm.matches?0:now/1000;g.setTransform(dpr,0,0,dpr,0
  floats=floats.filter(q=>now-q.t<4400);g.textAlign='center';g.lineJoin='round';g.font='700 '+16/cam.z+'px Gabarito,Figtree,sans-serif';for(const q of floats){const u=(now-q.t)/4400;if(u<0)continue;g.globalAlpha=u<.7?1:(1-u)/.3;g.lineWidth=5/cam.z;g.strokeStyle='#fffaf0';const y=q.y-(calm.matches?0:u*28);g.strokeText(q.s,q.x,y);g.fillStyle=q.c;g.fillText(q.s,q.x,y)}g.globalAlpha=1}
 let last=0;function loop(n){if(n-last>32&&!document.hidden){last=n;frame(n)}requestAnimationFrame(loop)}
 function clampCam(){cam.x=Math.max(80,Math.min(WW-80,cam.x));cam.y=Math.max(60,Math.min(WH-60,cam.y))}
-function size(){dpr=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vw*dpr;cv.height=vh*dpr;top0=$('top').offsetHeight;bot0=$('bot').offsetHeight;$('zoom').style.bottom=bot0+10+'px';$('rules').style.top=top0+8+'px';$('feed').style.bottom=bot0+8+'px';
+function size(){dpr=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vw*dpr;cv.height=vh*dpr;top0=$('top').offsetHeight;bot0=$('bot').offsetHeight;$('zoom').style.bottom=bot0+10+'px';$('rules').style.top=top0+8+'px';$('dip').style.top=top0+8+'px';$('feed').style.bottom=bot0+8+'px';fitFeed();
  if(auto){cam.z=Math.max(.62,Math.min(1.35,vw/392,(vh-top0-bot0)/430));cam.x=CX;cam.y=CY-18}clampCam();pins()}
