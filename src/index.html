@@ -94,13 +94,15 @@ nav.tabs{display:flex;gap:4px;margin:-4px 0 12px;overflow-x:auto}nav.tabs button
 #go{margin-left:auto;background:var(--red);color:#fff;font-weight:700;padding:6px 16px;line-height:1.15}#go small{display:block;color:#ffe3d6;font-size:13px;line-height:1.1}#ff{margin-left:auto;background:#5b2e40;width:48px;min-height:48px;font-size:22px;font-weight:700}#ff:not([hidden])+#go{margin-left:0}#go:disabled,#ff:disabled{opacity:.6}
 @media(max-width:560px){#bot>div:last-child{flex-wrap:wrap}#tb{flex:1 1 100%}#tb .b{flex:1 1 0;padding:5px 2px;font-size:14px;min-width:0}}
 @media(max-width:400px){#bot .b{padding:6px 10px}#go{padding:6px 10px}}
+body:has(#coach:not([hidden]):not(:empty)) #surum{visibility:hidden}
+#surum{position:absolute;right:6px;bottom:100%;margin-bottom:4px;font:500 10px/1.5 Figtree,system-ui,sans-serif;padding:0 6px;border-radius:6px;background:#2a121bb3;color:#fff3d6;pointer-events:none;white-space:nowrap}
 #zoom{position:fixed;left:10px;z-index:2;display:grid;grid-auto-flow:column;gap:6px}#zoom button{width:44px;background:#fffaf0;color:#2a121b;font-size:21px;line-height:1;box-shadow:0 2px 0 #2a121b55}
 #toast{position:fixed;inset-inline:12px;margin-inline:auto;width:fit-content;max-width:440px;z-index:9;background:#fffaf0;color:#2a121b;border-radius:10px;padding:10px 16px;box-shadow:0 3px 0 #2a121b66;font-size:15px}
 </style>
 <div id="zoom"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button></div>
 <p id="toast" role="status" hidden></p>
 <section id="coach" aria-live="polite" hidden></section>
-<footer id="bot"><div id="plan"></div><div><nav id="tb" aria-label="Yönetim"></nav><button id="ff" aria-label="Önemli bir şey olana kadar karışmadan ilerle">»</button><button id="go"></button></div></footer>
+<footer id="bot"><small id="surum" title="Oyunun sürümü">__SURUM__</small><div id="plan"></div><div><nav id="tb" aria-label="Yönetim"></nav><button id="ff" aria-label="Önemli bir şey olana kadar karışmadan ilerle">»</button><button id="go"></button></div></footer>
 
 <style>
 dialog{border:0;padding:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:#2a121b4d}
