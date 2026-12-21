@@ -72,3 +72,9 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    ortağı sayısıyla orantılı olasılıkla öğrenilir (Gleditsch ve Ward 2006). Sonuç: Toplum sözleşmesi 1890'da %94, Sınıf
    bilinci 1955'te %63, Ulus fikri 1955'te %87. Tarih tablosunun geri kalanı ölçüm gürültüsü içinde değişmedi.
    Ayrıca yeni düşünce gelince önce eski çağın düşüncesi yarıştan çıkar.
+11. Zorluk (Aralık 2026): Rehberli (danışman var), Orta (danışman yok), Zor (danışman yok, ana kuralların uygulanması
+   -20 puan, kurucu kararların ağırlığı x0,7). Toplumun kendi tarihi her seviyede aynıdır; gerçekçilik ölçütü bozulmasın
+   diye zorluk yalnız oyuncunun elindeki yardımı ve gücü değiştirir.
+12. Kayıt taşıma (Aralık 2026): kayıt `BK2:` önekli base64 JSON kodu olarak kopyalanır ya da dosya olarak indirilir
+   (indirme, Claude sayfasının çerçevesinde engellendiği için orada gizlenir). İçe aktarma onay ister; önceki oyun
+   `bin-kusak-2-onceki` anahtarında saklanır ve geri dönülebilir.
