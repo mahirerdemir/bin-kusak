@@ -53,8 +53,9 @@ Yeni kanun, soru ya da sarsıntı eklemek için çoğu zaman yalnızca `src/data
 ## Çalışma düzeni: tek kaynak GitHub
 Bu projenin tek doğru kaynağı GitHub'daki `main` dalıdır (`mahirerdemir/bin-kusak`). Kullanıcı projeye farklı yerlerden
 (PC'de Claude Code, telefonda Claude sohbeti) müdahale eder; geçerli olan her zaman GitHub'ın son halidir.
-- İşe başlamadan önce `git pull` ile `main`'in son halini al. Yerelde gönderilmemiş eski değişiklik varsa GitHub'dakinin üstüne yazma; önce kullanıcıya sor.
+- Claude Code açılırken `.claude/settings.json` içindeki SessionStart kancası `git pull --ff-only` çalıştırır; çıktısında hata ya da "behind/ahead" görürsen önce onu çöz. Kanca çalışmadıysa da işe başlamadan önce `git pull` ile `main`'in son halini al. Yerelde gönderilmemiş eski değişiklik varsa GitHub'dakinin üstüne yazma; önce kullanıcıya sor.
 - Her iş biriminden sonra `npm test` geçince commit at ve hemen `main`'e gönder (`git push`). Gönderilmemiş iş bırakma.
+- `main`'e her gönderide GitHub Actions (`.github/workflows/pages.yml`) oyunu derleyip sabit linke yayımlar: https://mahirerdemir.github.io/bin-kusak/ . Gönderiden sonra yayımın başarılı olduğunu kontrol et.
 - Çakışma olursa GitHub'daki hali esas al, kendi değişikliğini onun üstüne yeniden uygula.
 
 ## Komutlar
