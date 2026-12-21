@@ -198,6 +198,20 @@ const SRC=[
  ['Demokrasi verileri, Our World in Data','https://ourworldindata.org/democracy','Yönetim biçimlerinin son iki yüzyıldaki yayılışı.']];
 // Kurucu soruların notlarında adı geçen ölçümler. Her biri yayımlanmış kaynakla tek tek karşılaştırıldı (Aralık 2026).
 const SRCQ=[
+ ['Bentley ve ark., 2012','https://doi.org/10.1073/pnas.1113710109','İlk Avrupa çiftçilerinde kadınların başka yerlerden gelmesi; erkek soyuna bağlı yerleşim.'],
+ ['Kuijt ve Finlayson, 2009','https://doi.org/10.1073/pnas.0812764106','Dhra’da tarımdan önce yapılmış ortak ambarlar.'],
+ ['Dietrich ve ark., 2012','https://doi.org/10.1017/S0003598X00047840','Göbekli Tepe’de şölen ve ortak kutsal yapı.'],
+ ['Hayden, 2014','https://doi.org/10.1017/CBO9781107337688','Şölenle itibar ve borç kurarak eşitsizliğin doğması.'],
+ ['Kohler ve ark., 2017','https://doi.org/10.1038/nature24646','Ev büyüklüğünden eşitsizlik; büyük evcil hayvanların etkisi.'],
+ ['Wittfogel, 1957','https://yalebooks.yale.edu/','Oriental Despotism: büyük sulama ve despotizm (karşı görüşle birlikte verildi).'],
+ ['Lansing, 1991','https://press.princeton.edu/books/paperback/9780691130668/priests-and-programmers','Bali’de su tapınaklarıyla merkezsiz sulama yönetimi.'],
+ ['Mayshar, Moav ve Pascali, 2022','https://doi.org/10.1086/718372','Devletin kaynağı: toprak verimi değil, el konulabilir tahıl.'],
+ ['Ialongo, Hermann ve Rahmstorf, 2021','https://doi.org/10.1073/pnas.2105873118','Tunç Çağı ağırlık birimlerinin aşağıdan yukarı yayılması.'],
+ ['Ogilvie, 2019','https://press.princeton.edu/books/hardcover/9780691137544/the-european-guilds','Avrupa loncaları: tekel kârı ve dışlama.'],
+ ['Kuran, 2001','https://doi.org/10.2307/3185418','Vakıf: kamu hizmeti, güvence ve katılık.'],
+ ['Rubin, 2017','https://doi.org/10.1017/9781139568272','Faiz yasağı ve yöneticilerin dinî meşruiyete dayanması.'],
+ ['Stasavage, 2014','https://doi.org/10.1017/S0003055414000173','Özerk kentlerin önce hızlı, sonra yavaş büyümesi.'],
+ ['Cantoni ve Yuchtman, 2014','https://doi.org/10.1093/qje/qju007','Ortaçağ üniversiteleri ve pazarların çoğalması.'],
  ['Fehr ve Gächter, 2002','https://doi.org/10.1038/415137a','Bedavacıyı cezalandırma olanağı iş birliğini ayakta tutar.'],
  ['Herrmann, Thöni ve Gächter, 2008','https://doi.org/10.1126/science.1153808','16 kentte bazı katılımcılar iş birliği yapanı da cezalandırdı.'],
  ['Alberti, 2014','https://doi.org/10.1371/journal.pone.0091510','Grup büyüklüğü ve ölçek sıkıntısı: 127 kişide kritik eşik (Johnson 1982 kuramı üzerine).'],

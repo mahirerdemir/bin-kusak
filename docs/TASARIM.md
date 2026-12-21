@@ -39,7 +39,7 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 
 ## Bilinen sapmalar ve doğrulanmamış noktalar
 - 1955'te demokrasi payı düşük (%22, tarihte %30-40): sanayi çağında rejim neredeyse yalnızca çöküşle değişiyor, barışçıl geçiş ve sömürgelerin bağımsızlığı modelde yok.
-- 1955 demokrasi payı hâlâ düşük (%20). Düşünce yayılması düzeltildikten sonra (aşağıda) anayasal cumhuriyet seçilebilir
+- 1955 demokrasi payı Aralık 2026 sonunda %34 (hedef %30-40; 73 tur ve yeni Kervan Çağı sorularıyla yükseldi, ama gürültüsü büyük: ölçümler %25-34 arasında). Önceden %20 idi. Düşünce yayılması düzeltildikten sonra (aşağıda) anayasal cumhuriyet seçilebilir
   hâle geldi, ama Makine Çağı imparatorluklarında grupların güç dengesi ona 20-30 puan karşı. Tarihte barışçıl
   demokratikleşmeyi sanayileşmeyle güçlenen işçi sınıfı ve orta sınıf zorladı (Rueschemeyer, Stephens ve Stephens 1992;
   Moore 1966); modelde bu güç kayması yok. Eklemek güç dengesinin temelini değiştirir.
@@ -104,3 +104,11 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    Sonuç: en sık soru oyunların %55-67'sinde çıkıyor; art arda iki oyunun olay ortaklığı %67'den %53'e indi;
    karar veren oyuncu oyun başına ~10 komşu olayı ve ~10 sakin tur görür. Oyuncusuz tarih tablosu değişmedi.
    Kalıcı çözüm daha çok araştırmaya dayalı soru yazmaktır (havuz: çağ başına 12-16 soru).
+15. Yeni kurucu sorular (Aralık 2026): Tohum, Yazı ve Kervan çağlarına 12 soru eklendi (42 -> 54 soru). Her biri
+   doğrulanmış bir yayına dayanır ve SRCQ'da kaynakçası var: evlilikte yerleşim (Bentley ve ark. 2012), ortak ambar
+   (Kuijt ve Finlayson 2009), ortak kutsal yer (Dietrich ve ark. 2012), şölen (Hayden 2014), sürü (Kohler ve ark. 2017),
+   sulama (Wittfogel 1957 ve Lansing 1991), neyden vergi (Mayshar, Moav ve Pascali 2022), ölçü (Ialongo, Hermann ve
+   Rahmstorf 2021), lonca (Ogilvie 2019), vakıf (Kuran 2001), faiz (Rubin 2017), kent özerkliği (Stasavage 2014),
+   üniversite (Cantoni ve Yuchtman 2014). Var olan sorulara çok benzeyen iki aday (borç köleliği, tüccara güven) elendi.
+   Sonuç: karar veren oyuncu için sakin tur oyun başına ~10'dan ~4'e indi; bu çağlarda en sık soru oyunların en çok
+   %72'sinde çıkıyor; tarih tablosunda sapma yok. Sırada: Bilgelik, Makine, Ağ ve Ufuk çağları.
