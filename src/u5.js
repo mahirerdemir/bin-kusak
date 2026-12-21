@@ -57,3 +57,29 @@ function bedel(){const S=s.st||{},R=verdict(s),A=AIMS.find(a=>a[0]==s.aim),Y=S.y
  const fark=A&&R.sc[A[0]]-R.sc.adil>=20?`<p>Ülkünüz için puanınız <b>${r0(R.sc[A[0]])}</b>, ama en kötü durumdakinin payı <b>${r0(R.sc.adil)}</b>. Bu tarihin bedelini en çok en yoksullar ödedi.</p>`:'';
  if(!sat.length&&!K.length&&!fark)return'';
  return`<h3>Kimin pahasına?</h3>${sat.length?`<ul class="bd">${sat.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${fark}${K.length?`<p style="margin-top:8px"><b>Kendi kararlarınızın bedeli</b></p><ul class="bd">${K.map(({d,n,p})=>`<li>${yilEk(YEARS[d.t],'de')} “${d.l}” dediniz: ${effL(n)}${p.length?`, karşılığında ${effL(p)}`:''}.</li>`).join('')}</ul>`:''}<p class="idea"><b>Değdi mi?</b> Bu soruya oyun puan vermiyor.</p>`}
+// SES: dosya yok, her şey WebAudio ile anlık üretilir. Varsayılan kapalı; açılınca çağa göre ortam sesi ve kısa işaretler.
+let AC=null,SM=null,amb=null,ambE=-1,crk=null;
+const sesAcik=()=>!!UI.ses;
+function acx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();SM=AC.createGain();SM.gain.value=.22;SM.connect(AC.destination)}if(AC.state=='suspended')AC.resume();return AC}
+function gurultu(sn=2){const b=AC.createBuffer(1,AC.sampleRate*sn,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function ambDur(){if(amb){const a=amb;amb=null;try{a.g.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>a.n.forEach(x=>{try{x.stop()}catch(e){}}),1500)}catch(e){}}clearInterval(crk);crk=null;ambE=-1}
+function ambBas(){if(!sesAcik()||!acx()||!s)return;const e=s.era;if(ambE==e&&amb)return;ambDur();ambE=e;const g=AC.createGain();g.gain.value=0;g.connect(SM);g.gain.setTargetAtTime(1,AC.currentTime,1.2);const N=[];
+ // rüzgâr: süzgeçli gürültü, yavaş salınan süzgeç
+ const w=AC.createBufferSource();w.buffer=gurultu(3);w.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=e>4?300:500;bp.Q.value=.8;const wg=AC.createGain();wg.gain.value=e>5?.12:.35;
+ const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.07;lg.gain.value=220;lf.connect(lg);lg.connect(bp.frequency);w.connect(bp);bp.connect(wg);wg.connect(g);w.start();lf.start();N.push(w,lf);
+ if(e>=5&&e<7){const o=AC.createOscillator(),lp=AC.createBiquadFilter(),og=AC.createGain();o.type='sawtooth';o.frequency.value=55;lp.type='lowpass';lp.frequency.value=180;og.gain.value=.18;o.connect(lp);lp.connect(og);og.connect(g);o.start();N.push(o)}
+ if(e>=6){[220,277.2,329.6].forEach((f,i)=>{const o=AC.createOscillator(),og=AC.createGain(),tl=AC.createOscillator(),tg=AC.createGain();o.frequency.value=f*(e>6?1.5:1);og.gain.value=.05;tl.frequency.value=.11+i*.05;tg.gain.value=.035;tl.connect(tg);tg.connect(og.gain);o.connect(og);og.connect(g);o.start();tl.start();N.push(o,tl)})}
+ // ateş çıtırtısı: kısa gürültü patlamaları
+ if(e<3){const nb=gurultu(.2);crk=setInterval(()=>{if(!amb||document.hidden)return;for(let i=0;i<1+Math.floor(Math.random()*3);i++){const t=AC.currentTime+Math.random()*.4,b=AC.createBufferSource(),hp=AC.createBiquadFilter(),cg=AC.createGain();b.buffer=nb;hp.type='highpass';hp.frequency.value=1800+Math.random()*2000;cg.gain.setValueAtTime(.0001,t);cg.gain.exponentialRampToValueAtTime(.25+Math.random()*.3,t+.004);cg.gain.exponentialRampToValueAtTime(.0001,t+.05);b.connect(hp);hp.connect(cg);cg.connect(g);b.start(t,Math.random()*.1,.06)}},450)}
+ amb={g,n:N}}
+function nota(f,t,d=.5,v=.35,tip='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(SM);o.start(t);o.stop(t+d+.05)}
+function isaret(tur){if(!sesAcik()||!acx())return;const t=AC.currentTime+.05;
+ if(tur=='kotu'){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(SM);o.start(t);o.stop(t+1);nota(73.4,t+.35,.8,.4)}
+ else if(tur=='cag')[392,523.3,659.3,784].forEach((f,i)=>nota(f,t+i*.13,.9,.22,'triangle'));
+ else{nota(659.3,t,.35,.18,'triangle');nota(784,t+.11,.45,.15,'triangle')}}
+function sesTur(e0){if(!sesAcik())return;const L=s.last||{},X=[L.tail||'',...(L.news||[])].join(' ');isaret(s.era>e0?'cag':/çöktü|fethetti|savaş açtı|Salgında|yok oldu|Ordu yönetime/.test(X)?'kotu':'tur');ambBas()}
+function sesDegis(){UI.ses=!UI.ses;uiSave();if(UI.ses){acx();ambBas();isaret('tur');toast('Ses açıldı.')}else{ambDur();toast('Ses kapandı.')}document.querySelectorAll('[data-ses]').forEach(b=>b.textContent=UI.ses?'Sesi kapat':'Sesi aç')}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(sesAcik())AC.resume()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.ses)sesDegis()});
+// ilk dokunuşta, ses açıksa ortamı başlat (tarayıcılar sesi ancak bir dokunuştan sonra izin verir)
+document.addEventListener('pointerdown',()=>{if(sesAcik()&&!amb)ambBas()},{passive:true});
