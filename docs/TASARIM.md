@@ -39,6 +39,14 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 
 ## Bilinen sapmalar ve doğrulanmamış noktalar
 - 1955'te demokrasi payı düşük (%22, tarihte %30-40): sanayi çağında rejim neredeyse yalnızca çöküşle değişiyor, barışçıl geçiş ve sömürgelerin bağımsızlığı modelde yok.
+- Modern düşünceler çok az yaygınlaşıyor (Aralık 2026 ölçümü, 400 tarih): 1995'te toplumların yalnız %9'unda Toplum sözleşmesi,
+  %4'ünde Ulus fikri, %2'sinde Köleliğe son 'yaygın' (>=%25). Nedeni: düşünceler yalnız toplum içinde, tur başına sabit hızla
+  büyüyor; aynı anda üç düşünce sınırı ve atılan düşüncenin geri dönmemesi bir çağa ancak iki üç yeni düşünce sığdırıyor.
+  Kanunlar düşünceye bağlı olduğu için anayasal cumhuriyet çöküş dışında seçilemiyor; 1955 demokrasi payının düşüklüğünün
+  bir nedeni bu. Komşudan yayılma denendi (Gleditsch ve Ward 2006): düşünceler yaygınlaştı ama 1955 payı değişmedi
+  (Makine Çağı toplumlarında güç dengesi imparatorluktan yana) ve Köleliğe son 1760'ta %99'a çıktı; geri alındı.
+  Düzeltilen: yeni düşünce gelince önce eski çağın düşüncesi çıkar (önceden %12'deki yeni düşünce %95'teki eski düşünceyle
+  aynı puanı alıp atılıyordu). Tarih tablosuna etkisi gürültü içinde.
 - Kadın erkek tam eşitlik 1995'te %8: tarihte 2022'de bile %7. Erken geliyor.
 - Sanayi çağında nüfus toprağın beslediğinin ortanca 1,2-1,6 katı (fazlası dışarıdan); verim artışı (`YLD`) FAO tahıl verimi eğilimine göre kaba ayardır.
 - Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%78) oranları için karşılaştırılabilir veri bulunamadı.
