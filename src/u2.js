@@ -15,15 +15,40 @@ function hud(){const yer=s.ph=='yer',K=KW(),t=target(s),br=breakAt(s),R=regs(s).
 let adv_=null;
 // Panellerin açık/kapalı durumu oyun kaydından ayrı tutulur
 const UI=(()=>{try{return JSON.parse(localStorage.getItem('bin-kusak-ui'))||{}}catch(e){return{}}})(),uiSave=()=>{try{localStorage.setItem('bin-kusak-ui',JSON.stringify(UI))}catch(e){}};
+// Üstüne gelince açıklama kutusu: yalnız fareli cihazlarda
+{const T=document.createElement('div');T.id='tip';T.hidden=true;document.body.append(T);const fine=matchMedia('(hover:hover) and (pointer:fine)');let on=null;
+ addEventListener('mousemove',e=>{const el=fine.matches&&e.target.closest?.('[data-tip]')||null;if(el!==on){on=el;T.hidden=!el;if(el)T.textContent=el.dataset.tip}if(T.hidden)return;const w=T.offsetWidth,h=T.offsetHeight,x=e.clientX+w+24>innerWidth?e.clientX-w-16:e.clientX+16,y=Math.min(innerHeight-h-8,Math.max(8,e.clientY+14));T.style.left=x+'px';T.style.top=y+'px'});
+ addEventListener('scroll',()=>{T.hidden=true;on=null},true);addEventListener('pointerdown',()=>{T.hidden=true;on=null})}
 // Sol üst: halkın kuralları (her alanın bugünkü düzeni)
 function rulesPanel(){const P=$('rules'),hide=s.ph=='yer';P.hidden=hide;if(hide)return;const c=UI.rc??false,n=guards(s).length,ok=canLaw()&&!s.over;
- P.toggleAttribute('data-c',c);P.innerHTML=`<button class="hh" id="rtog" aria-expanded="${!c}"><span>${KW().p}</span><small>${s.era||s.t>=2?`${innerWidth<=560?'':'ana kural '}${n}/${MAXG} `:''}${c?'▸':'▾'}</small></button><div class="rl">${SLOTS.filter(x=>open_(s,x[0])).map(x=>{const k=x[0],g=s.guard[k];return`<button id="p-${k}" data-r="${k}" class="${g?'ana':''} ${s.chg?.k==k?'chg':''} ${fresh_.includes(k)?'new':''}" ${ok?'':'disabled'} title="${x[2]}"><span>${x[1]}</span><b>${lname(s.laws[k],s.era)}${s.chg?.k==k?' ✓':''}</b>${g?`<i>%${r0(s.imp[k])}</i>`:''}</button>`}).join('')}</div>`}
+ P.toggleAttribute('data-c',c);P.innerHTML=`<button class="hh" id="rtog" aria-expanded="${!c}"><span>${KW().p}</span><small>${s.era||s.t>=2?`${innerWidth<=560?'':'ana kural '}${n}/${MAXG} `:''}${c?'▸':'▾'}</small></button><div class="rl">${SLOTS.filter(x=>open_(s,x[0])).map(x=>{const k=x[0],g=s.guard[k];return`<button id="p-${k}" data-r="${k}" class="${g?'ana':''} ${s.chg?.k==k?'chg':''} ${fresh_.includes(k)?'new':''}" ${ok?'':'aria-disabled="true"'} data-tip="${esc(x[2]+'\n\n'+lname(s.laws[k],s.era)+': '+LAW[s.laws[k]].d+(g?'\n\nAna kuralınız. Uygulanma payı %'+r0(s.imp[k])+'.':'\n\nBu alanı toplum kendisi düzenliyor. Dokunup ana kural koyabilirsiniz.'))}"><span>${x[1]}</span><b>${lname(s.laws[k],s.era)}${s.chg?.k==k?' ✓':''}</b>${g?`<i>%${r0(s.imp[k])}</i>`:''}</button>`}).join('')}</div>`}
 // Sağ alt: olay akışı. Sizin halkınızın ve komşuların yaptıkları, en yenisi üstte.
+// Akıştaki bir satırın açıklaması: geçen düşünce, kanun, çağ ve komşu adlarından çıkarılır (fareyle üstüne gelince görünür)
+const TIPS=[[/^Yeni düşünce/,'Halkta yeni bir düşünce doğdu. Toplumda aynı anda en çok üç düşünce yarışır. Yönetim panelinin Fikirler sekmesinden onu destekleyebilir, serbest bırakabilir ya da bastırabilirsiniz.'],
+ [/yaygınlaştı/,'Bu düşünce halkın dörtte birine yayıldı. İstediği kanunlar artık rıza getirir, karşı olduğu kanunlar rıza götürür. Bağlı olduğu kanunlar da açılır.'],
+ [/isyanın eşiğinde/,'Rıza isyan çizgisinin altına düştü. Bir tur daha altında kalırsa düzen çöker, ana kurallarınız ve bölgeleriniz tehlikeye girer.'],
+ [/^Düzen çöktü/,'Rıza iki tur isyan çizgisinin altında kaldı. Düzen yıkıldı, bazı bölgeler koptu, yerine toplumun güç dengesinin seçtiği düzen kuruldu.'],
+ [/el değiştirdi|çözüldü|yıprattı|ayaklandı|el koydu|yetkileri adım adım/,'Yönetimler zamanla yıpranır: kötü hasat, savaş, seçkin rekabeti ve yaşlanma iktidarı devirir. Her el değiştirmede kanunların uygulanışı gevşer.'],
+ [/zorla çalıştırıl/,'Tutsaklar ve borçlular zorla çalıştırılıyor. Üretimi ve devleti güçlendirir, adaleti ve rızayı düşürür. Bu oran karmaşık toplumlarda artar, sanayiyle azalır.'],
+ [/Salgın/,'Salgın nüfusu azalttı. Sonrasında emek kıtlaşır, ücretler ve emekçinin pazarlık gücü artar.'],
+ [/bölgesine yayıldı/,'Nüfus arttığı için halkınız kendiliğinden yeni bir bölgeye yayıldı. Devletiniz yetmiyorsa yönetilemeyen bölge birliği ve rızayı düşürür.'],
+ [/ağır bastı/,'Bu alana ana kural koymadığınız için kararı toplumun güç dengesi verdi. En güçlü grup kendi çıkarına uyan düzeni seçti.'],
+ [/fethetti/,'Yabancı egemenliği: haraç ödersiniz, kurallarınız fatihin izin verdiği kadar işler. Devletiniz güçlenince bağımsızlığınızı geri alabilirsiniz.'],
+ [/egemenliği sona erdi/,'Yabancı egemenliğinden kurtuldunuz. Rıza ve birlik yükseldi.'],
+ [/kuralınız kâğıtta kaldı|uyulmuyor/,'Uygulanma payı uzun süre üçte birin altında kaldı. Devletin gücü ya da toplumun desteği bu kural için yetmedi.']];
+
+function tipOf(x){const L=[],lx=low(x);for(const[re,t]of TIPS)if(re.test(x)){L.push(t);break}
+ for(const k in IDEA){const I=IDEA[k];if(x.includes('“'+I.n+'”')||x.includes(': '+I.n+'.')){const n=a=>a.filter(p=>LAW[p]&&LAW[p].a<=s.era+1).map(p=>low(lname(p,s.era))).join(', ');L.push(`${I.n}: “${I.x}”${s.ideas[k]?` Bugünkü yaygınlığı: %${r0(s.ideas[k])}.`:''}${I.who?'\n'+I.who:''}${n(I.pro)?'\nİster: '+n(I.pro):''}${n(I.con)?'\nKarşı: '+n(I.con):''}`)}}
+ for(const e of ERAS)if(x.includes(e.n)&&L.length<4)L.push(e.n+': '+e.x);
+ const seen=new Set();for(const id in LAW){const N=LAW[id].n.split('|').map(low).filter(n=>n.length>4&&lx.includes(n));if(N.length&&!seen.has(N[0])&&L.length<5){seen.add(N[0]);L.push(up(N[0])+': '+LAW[id].d)}}
+ for(const p of s.P)if(p.met&&x.includes(p.n)&&L.length<5)L.push(`${p.n}: komşu halk, ${p.dead?'devleti yok':ERAS[p.era].n+', '+(p.war?'savaştasınız':p.ally?'müttefikiniz':p.trade?'ticaret yapıyorsunuz':p.rel<-25?'ilişki gergin':p.rel>25?'dost':'ilişki olağan')}`);
+ return L.join('\n\n')}
+const tipA=x=>{const t=tipOf(x);return t?` data-tip="${esc(t)}"`:''};
 function feedPanel(){const P=$('feed'),hide=s.ph=='yer'||!s.log.length;P.hidden=hide;if(hide)return;const c=UI.fc??innerWidth<=560,met=s.P.filter(p=>p.met);
  const dot=x=>{const p=met.find(p=>x.includes(p.n));return p?`<i class="dot" style="background:${p.c}"></i>`:''};
- const L=s.log.slice(0,40).flatMap(l=>[`<li class="h"><b>${yr(l.t)}</b>${l.head}.</li>`,...(l.tail?[`<li class="n x">${l.tail}</li>`]:[]),...l.news.map(x=>`<li class="n">${dot(x)}${x}</li>`)]);
+ const L=s.log.slice(0,40).flatMap(l=>[`<li class="h"${tipA(l.head)}><b>${yr(l.t)}</b>${l.head}.</li>`,...(l.tail?[`<li class="n x"${tipA(l.tail)}>${l.tail}</li>`]:[]),...l.news.map(x=>`<li class="n"${tipA(x)}>${dot(x)}${x}</li>`)]);
  const last=s.log[0],lt=last.tail||last.news.find(x=>met.some(p=>x.includes(p.n)))||last.news[0]||last.head;
- P.toggleAttribute('data-c',c);P.innerHTML=`<button class="hh" id="ftog" aria-expanded="${!c}"><span>Olaylar</span><small>${yr(last.t)} ${c?'▴':'▾'}</small></button><div class="last">${dot(lt)}${lt}</div><ol>${L.join('')}</ol>`}
+ P.toggleAttribute('data-c',c);P.innerHTML=`<button class="hh" id="ftog" aria-expanded="${!c}"><span>Olaylar</span><small>${yr(last.t)} ${c?'▴':'▾'}</small></button><div class="last"${tipA(lt)}>${dot(lt)}${lt}</div><ol>${L.join('')}</ol>`}
 // Nüfusun geçime etkisi (gidişattaki toprak kalemi)
 const popPen=t=>(t.F.L.find(x=>x[0]=='Toprağı aşan nüfus'||x[0]=='Dışarıya bağımlı gıda')||[0,0])[1];
 // Ana ekranın gidişat satırı: en çok değişecek iki gösterge ve her birinin en büyük nedeni (target() üzerinden)
@@ -34,8 +59,8 @@ function trendLine(t){const M=['F','S','A','E','H'].filter(vis).map(k=>({k,d:t[k
  if(!M.length)return'<span><b>Gidişat:</b> göstergeler bu düzenle yerinde duruyor.</span>';
  const T=M.map(({k,d})=>{const r=t[k].L.filter(x=>x[0]!=EN[k]&&x[1]*d>0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];return{k,d,r:r&&why(r[0])}});
  if(T.length==2&&T[0].r&&T[0].r==T[1].r)return`<span><b>Gidişat:</b> ${up(T[0].r)} ${T.map(x=>ACC[x.k]+' '+(x.d>0?'yükseltiyor':'düşürüyor')).join(', ')}.</span><button data-v="${M[0].k}">Neden?</button>`;
- const Z=T.map(({k,d,r})=>r?`${up(r)} ${ACC[k]} ${d>0?'yükseltiyor':'düşürüyor'}`:`${VN[k]} ${d>0?'yükseliyor':'düşüyor'}`);
- return`<span><b>Gidişat:</b> ${Z.join('; ')}.</span><button data-v="${M[0].k}">Neden?</button>`}
+ const Z=T.map(({k,d,r})=>r?`${r} ${ACC[k]} ${d>0?'yükseltiyor':'düşürüyor'}`:`${low(VN[k])} ${d>0?'yükseliyor':'düşüyor'}`);
+ return`<span><b>Gidişat:</b> ${up(Z.join('; '))}.</span><button data-v="${M[0].k}">Neden?</button>`}
 // --- Rehber: her kural ilk gerektiği anda, tek tek anlatılır
 const COACH=[
  ['ilk',()=>s.t==0&&s.pick==null,'#ev','Onlar yaşar, siz ana kuralı koyarsınız','Ateş başında 320 kişi. Siz olmasanız da avlanır, çoğalır, kavga eder ve karar verirler. Siz yalnızca gidişatı değiştirecek ana kuralları koyarsınız. İlk soru için kırmızı işarete dokunun. Oyunun bütün kuralları sağdaki ? düğmesinde.',1],

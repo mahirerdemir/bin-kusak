@@ -72,7 +72,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(D.y){const ad=s.ad,o=s;s=fresh(seed(),D.y,ad);s.ph='yer';s.co=o.co;s.noco=o.noco;hud();build(1);save();show({t:'yer'},1)}
  else if(D.start){shut();s.ph='';save();hud();size();coach()}
  else if(D.ulku){shut();open({t:'ulkud'})}else if(D.u){draft=+D.u;show(view,1)}
- else if(D.v){if(s.ph!='yer')open({t:'stat',k:D.v})}else if(D.r){if(b.closest('#rules')||b.closest('#in')){s.co&&(s.co.tore=1);shut();open({t:'rule',k:D.r})}}else if(D.ev)open({t:'dil'});else if(D.p)open({t:'dunya',i:+D.p});
+ else if(D.v){if(s.ph!='yer')open({t:'stat',k:D.v})}else if(D.r&&b.getAttribute('aria-disabled')!='true'){if(b.closest('#rules')||b.closest('#in')){s.co&&(s.co.tore=1);shut();open({t:'rule',k:D.r})}}else if(D.ev)open({t:'dil'});else if(D.p)open({t:'dunya',i:+D.p});
  else if(D.o){draft=+D.o;show(view,1)}else if(D.j){draft=D.j;show(view,1)}else if(D.a){draft=D.a;show(view,1)}
  else if(D.t){s.tut[D.t]=+D.tv;save();show(view,1)}
  else if(D.settle){s.act={t:'yerles',i:+D.settle};shut();hud();save();toast('Dış adım onaylandı: '+low(actName(s.act))+'.')}
