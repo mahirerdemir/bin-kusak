@@ -14,6 +14,8 @@ function effT(str){const L=fx(s,str).map(([k,o,v])=>{if(k=='L'){const id=lawFrom
 function eff(str){const m=str.match(/(\w+)([<>])(\d+)\?([^:]+):(.+)$/);if(!m)return effT(str);const pre=str.slice(0,m.index).trim(),hpq=m[1]=='hp',ok=hpq?HEALTH.some(h=>lawOn(s,h)):s[m[1]]>+m[3];return[pre&&effT(pre),`${hpq?'Sağlık hizmeti varsa':VN[m[1]]+' '+m[3]+' üstündeyse'}${ok?' (şu an öyle)':''}: ${effT(m[4])}`,`Değilse${ok?'':' (şu an böyle)'}: ${effT(m[5])}`].filter(Boolean).join('<br>')}
 const evn=()=>s.ev=='ulku'?'Nasıl bir halk olacağız?':evo(s).n;
 const opts=()=>s.ev=='ulku'?AIMS.map(a=>[a[1],a[2]+'. Ölçüt: '+a[3]]):evo(s).o.map(o=>[tx(s,o[0]),evo(s).q?[o[2]?'<b>Kalıcı:</b> '+effT(o[2]):'',o[1]&&eff(o[1])?eff(o[1]).replace(/^(?!<b>)/,'Bir kez: '):''].filter(Boolean).join('<br>'):eff(o[1])]);
+// Zorluk: yalnız oyuncunun yardımını ve gücünü değiştirir, toplumun kendi tarihini değil
+const ZOR=[['Rehberli','Danışman her tur bir sorun ve çözüm önerir.'],['Orta','Danışman yok. Durumu göstergelerden siz okursunuz.'],['Zor','Danışman yok. Toplum ana kurallarınıza daha çok direnir, kurucu kararlarınız daha zayıf uygulanır.']];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}window.claude?.hot?.snapshot?.(()=>s)}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;e.style.bottom=bot0+12+'px';clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3600)}
 const r0=v=>Math.round(v);
