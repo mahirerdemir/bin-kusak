@@ -1,7 +1,9 @@
 // Bin Kuşak: simülasyon. Ekranla ilgisi yoktur, Node'da da çalışır.
 // Temel fikir: her göstergenin bir GİDİŞATI (hedef düzeyi) vardır. Kanunlar, çağ ve komşular gidişatı belirler,
 // gösterge her tur aradaki farkın üçte birini kapatır. Ekrandaki öngörüler de aynı target() işlevinden gelir.
-const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),low=t=>t.toLocaleLowerCase('tr');
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),low=t=>t.toLocaleLowerCase('tr'),
+/* -ler/-lar ile biten halk adlarına iyelik eki: Tirmişlerin, Varnaların */gen=n=>n+(/[eiöü][^aeıioöuü]*$/.test(n)?'in':'ın'),
+/* oranı ek gerektirmeyen biçimde söyler: her 7 kişiden biri */birde=v=>v>=.4?'nüfusun neredeyse yarısı':'yaklaşık her '+Math.max(2,Math.round(1/v))+' kişiden biri';
 function rnd(s){s.seed=(s.seed*1664525+1013904223)>>>0;return s.seed/4294967296}
 const LAW={};for(const[slot,id,n,a,b,fx,d,next,idea]of LAWS)LAW[id]={slot,id,n,a,b,fx,d,next,idea};
 const IDEA={};for(const[id,n,a,pro,con,w,x,who]of IDEAS)IDEA[id]={id,n,a,pro:pro.split(' '),con:con.split(' '),w,x,who};
