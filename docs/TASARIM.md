@@ -59,3 +59,6 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    ayrıntılı anlatım. Yapılanlar: toprağın beslediği nüfus gerçek bir sınır oldu (sanayide verim artışı `YLD`, fazlası "dışarıdan"),
    nüfus kutusunda çubuk ve beyaz çizgi, ana ekranda "Gidişat" satırı, tur özetinde "Kararınızın etkisi", Tarih ekranında
    kararların ve ana kuralların bugünkü etkisi, "Nasıl oynanır?" ekranı (? düğmesi).
+9. Arayüz Civilization örneğiyle yeniden düzenlendi (Aralık 2026): sol üstte kurallar listesi, sağ altta olay akışı
+   (komşuların çağ geçişleri dahil), alt çubukta tek Yönetim düğmesi ve sekmeli panel (Kanunlar, Fikirler, Dünya, Halkınız).
+   Haritadaki kanun etiketleri kalktı. Telefonda iki panel de katlanabilir.

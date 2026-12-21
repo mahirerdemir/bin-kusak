@@ -165,7 +165,7 @@ function step(s){const W=wo(s),b={N:s.N,B:s.B};for(const k in VN)b[k]=s[k];const
  {const ind=s.era>=5,fe=ind?cl(1-(live_(s,'okul')?.25:0)-(live_(s,'saglik')?.2:0)-(live_(s,'esitkad')?.35:0)-(s.era>5?.35:0)-(s.F>62?.15:0),-.12,1):1,r=ind?.011*fe:.0019;s.N*=Math.exp(cl(s.F>40?r*yrs*cl((s.F-40)/22,0,1):-Math.max(.0012,.004*(ind?1:.6))*yrs*cl((40-s.F)/22,0,1),-.45,.95));if(s.F<20){s.N*=1-(20-s.F)*.009;news.push('Kıtlık can aldı.')}}
  // 6. komşular
  s.P.forEach((p,i)=>{if(p.dead)return;const mine=regs(s),his=regs(s,i+1);if(!p.met&&(s.t>6||his.some(h=>W.R[h].adj.some(a=>s.own[a]==0)))&&s.P.filter(q=>q.met).length<=Math.floor(s.t/5)){p.met=true;news.push('Yeni bir halkla karşılaştınız: '+p.n+', '+low(PEOPLES[i][3])+' bir halk.')}
-  if(cal>p.era&&rnd(s)<.5)p.era++;p.pw=cl(p.pw+(rnd(s)-.45)*5+({savasci:1.1,yayilmaci:.6,icine:.1,tuccar:0}[p.ch])-p.pw*.02,14,78);
+  if(cal>p.era&&rnd(s)<.5){p.era++;if(p.met&&!p.dead)news.push(p.n+' halkı '+ERAS[p.era].n+'’na geçti.')}p.pw=cl(p.pw+(rnd(s)-.45)*5+({savasci:1.1,yayilmaci:.6,icine:.1,tuccar:0}[p.ch])-p.pw*.02,14,78);
   const free=his.flatMap(h=>W.R[h].adj).filter(a=>s.own[a]==-1);if(free.length&&s.t>6&&rnd(s)<({yayilmaci:.15,savasci:.09,tuccar:.08,icine:.04}[p.ch])){const a=free[Math.floor(rnd(s)*free.length)];s.own[a]=i+1;if(p.met)news.push(p.n+', '+W.R[a].n+' bölgesine yerleşti.')}
   if(!p.met)return;p.rel=cl(p.rel+({tuccar:1,savasci:-1.2,yayilmaci:-1,icine:0}[p.ch])+(p.trade?1.6:0)+(p.ally?1:0)-p.rel*.03,-100,100);if(p.ally&&p.rel<20){p.ally=false;news.push(p.n+' ittifaktan ayrıldı.')}if(p.trade&&p.rel<-15){p.trade=false;news.push(p.n+' ile ticaret kesildi.')}
   const border=his.filter(h=>W.R[h].adj.some(a=>s.own[a]==0)),a=str(s),c=pstr(s,p,i);

@@ -35,6 +35,20 @@ button,input{font:inherit;color:inherit;min-height:44px;border:0;border-radius:1
 <canvas id="map" role="img" aria-label="Dünya haritası"></canvas>
 <header id="top"><div class="a"><h1 id="year">Bin Kuşak</h1><button id="sub" data-v="B"></button></div><div id="hud"></div><div id="sg"></div></header>
 <div id="pins"></div>
+<style>
+#rules,#feed{position:fixed;z-index:2;background:#2a121bed;color:#fff3d6;border-radius:12px;box-shadow:0 3px 0 #2a121b55}
+#rules{left:8px;width:250px}#rules .hh,#feed .hh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;min-height:36px;padding:4px 12px;font:700 15px/1.2 Gabarito,sans-serif;text-align:left}#rules .hh small,#feed .hh small{color:#f6d9a8;font:400 13px Figtree,sans-serif}
+#rules .rl{padding:0 6px 6px}#rules .rl button{display:flex;width:100%;gap:8px;align-items:baseline;background:none;min-height:30px;padding:3px 8px 3px 10px;text-align:left;border-radius:8px;font-size:14px;line-height:1.2;border-left:4px solid transparent}
+#rules .rl button:hover{background:#5b2e40}#rules .rl span{color:#f6d9a8;font-size:12.5px;flex:0 0 64px}#rules .rl b{font-weight:600;flex:1}#rules .rl i{font-style:normal;font-size:12.5px;color:#f6d9a8}
+#rules .rl .ana{border-left-color:#ff7a5c}#rules .rl .chg{background:#f6c44533}#rules .rl .new b::after{content:" yeni";font-size:12px;color:#f6c445}#rules .rl button:disabled{opacity:1;cursor:default}
+#feed{right:8px;width:340px;display:flex;flex-direction:column;max-height:42vh}#feed ol{overflow:auto;margin:0;padding:0 12px 8px;overscroll-behavior:contain}#feed li{font-size:14px;line-height:1.3;border-top:1px solid #fff3d622;padding:5px 0}
+#feed li.h{color:#fff}#feed li.h b{color:#f6c445;margin-right:4px}#feed li.n{color:#f3dcc0;padding-left:12px}#feed li.x{color:#ff9275;font-weight:600}#feed .dot{width:9px;height:9px;margin-right:6px;vertical-align:1px}
+#rules[data-c] .rl,#feed[data-c] ol{display:none}#feed[data-c]{max-height:none}#feed .last{display:none;padding:0 12px 8px;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#feed[data-c] .last{display:block}
+@media(max-width:560px){#rules{width:200px;border-radius:10px}#rules .rl{padding:0 4px 4px}#rules .rl button{display:block;font-size:12.5px;min-height:24px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left-width:3px}#rules .rl span{font-size:12.5px}#rules .rl span{margin-right:4px}#rules .rl span::after{content:":"}#rules .rl i{margin-left:4px}#rules .rl b{font-weight:600}#rules .hh,#feed .hh{min-height:30px;font-size:14px;padding:2px 10px}#rules .hh small,#feed .hh small{font-size:12px;white-space:nowrap}#feed{left:112px;right:8px;width:auto;max-height:45vh}#feed .last{font-size:13px}}
+nav.tabs{display:flex;gap:4px;margin:-4px 0 12px;overflow-x:auto}nav.tabs button{flex:1 0 auto;background:var(--soft);padding:4px 12px;font-size:15px;font-weight:600}nav.tabs [aria-pressed=true]{background:light-dark(#2a121b,#f6c445);color:light-dark(#fff3d6,#2a121b)}nav.tabs button:disabled{opacity:.45}
+</style>
+<aside id="rules" aria-label="Kurallar"></aside>
+<aside id="feed" aria-label="Olaylar"></aside>
 
 <style>
 #bot{position:fixed;inset:auto 0 0;z-index:3;background:var(--plum);color:#fff3d6;padding:7px 10px calc(8px + env(safe-area-inset-bottom,0px))}
@@ -43,16 +57,16 @@ button,input{font:inherit;color:inherit;min-height:44px;border:0;border-radius:1
 #coach{position:fixed;inset-inline:12px;margin-inline:auto;max-width:520px;z-index:4;background:#fffaf0;color:#2a121b;border-radius:14px;padding:14px 16px;box-shadow:0 4px 0 #2a121b66}#coach b{font:700 19px/1.2 Gabarito,sans-serif}#coach div{display:flex;gap:8px;margin-top:10px}#coach button{background:#fbe3a0;padding:4px 14px}#coach .y{background:var(--plum);color:#fff3d6;font-weight:700}
 #bot .b{background:#4a2433;padding:6px 10px;font-size:15px;position:relative}#bot .b em{position:absolute;top:-5px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--sun);color:#2a121b;font:700 13px/20px Figtree,sans-serif;text-align:center}
 #bot .b small{display:block;color:#f6d9a8;font-size:13px;line-height:1.2}#bot .b{line-height:1.2;min-height:48px}
-@media(max-width:560px){#bot>div:last-child{flex-wrap:wrap}#bot .b{padding:5px 2px;text-align:center;flex:1 1 0}#bot #go{flex:1 0 calc(100% - 60px);margin:0;min-height:48px}#bot #ff{margin:0;flex:none;order:1}#bot #go{order:2}#zoom #zin,#zoom #zout{display:none}}
+@media(max-width:560px){#bot .b{padding:5px 14px;text-align:center;flex:none}#bot #go{flex:1;margin:0;min-height:48px}#bot #ff{margin:0;flex:none}#zoom #zin,#zoom #zout{display:none}}
 #go{margin-left:auto;background:var(--red);color:#fff;font-weight:700;padding:6px 16px;line-height:1.15}#go small{display:block;color:#ffe3d6;font-size:13px;line-height:1.1}#ff{margin-left:auto;background:#5b2e40;width:48px;min-height:48px;font-size:22px;font-weight:700}#ff:not([hidden])+#go{margin-left:0}#go:disabled,#ff:disabled{opacity:.6}
-@media(max-width:400px){#bot .b{padding:6px 7px}#go{padding:6px 10px}}
-#zoom{position:fixed;right:10px;z-index:2;display:grid;gap:6px}#zoom button{width:44px;background:#fffaf0;color:#2a121b;font-size:21px;line-height:1;box-shadow:0 2px 0 #2a121b55}
+@media(max-width:400px){#bot .b{padding:6px 10px}#go{padding:6px 10px}}
+#zoom{position:fixed;left:10px;z-index:2;display:grid;grid-auto-flow:column;gap:6px}#zoom button{width:44px;background:#fffaf0;color:#2a121b;font-size:21px;line-height:1;box-shadow:0 2px 0 #2a121b55}
 #toast{position:fixed;inset-inline:12px;margin-inline:auto;width:fit-content;max-width:440px;z-index:9;background:#fffaf0;color:#2a121b;border-radius:10px;padding:10px 16px;box-shadow:0 3px 0 #2a121b66;font-size:15px}
 </style>
 <div id="zoom"><button id="zhelp" aria-label="Nasıl oynanır">?</button><button id="zlab" aria-label="Etiketleri göster ya da gizle">Aa</button><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button></div>
 <p id="toast" role="status" hidden></p>
 <section id="coach" aria-live="polite" hidden></section>
-<footer id="bot"><div id="plan"></div><div><button class="b" id="bl">Kanun</button><button class="b" id="bf">Fikir</button><button class="b" id="bd">Dünya</button><button class="b" id="bh">Tarih</button><button id="ff" aria-label="Önemli bir şey olana kadar karışmadan ilerle">»</button><button id="go"></button></div></footer>
+<footer id="bot"><div id="plan"></div><div><button class="b" id="by">Yönetim</button><button id="ff" aria-label="Önemli bir şey olana kadar karışmadan ilerle">»</button><button id="go"></button></div></footer>
 
 <style>
 dialog{border:0;padding:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:#2a121b4d}

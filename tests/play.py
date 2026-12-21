@@ -32,13 +32,13 @@ with P() as p:
                 elif o.count() and g.locator('#ok').count(): o.nth(random.randrange(o.count())).click();g.click('#ok')
                 else: g.locator('.act [data-x]').first.click()
             if t==9:
-                S('dene1');g.click('#bl');S('dene2');g.click('.act [data-x]');g.click('#bh');S('dene3');g.keyboard.press('Escape');g.click('#zhelp');S('nasil');g.click('.act [data-x]')
-            if t==15:g.click('#bd');S('dunya');g.click('.act [data-x]')
+                S('dene1');g.click('#by');g.click('#tab-list');S('dene2');g.click('.act [data-x]');g.click('#by');g.click('#tab-tarih');S('dene3');g.keyboard.press('Escape');g.click('#zhelp');S('nasil');g.click('.act [data-x]')
+            if t==15:g.click('#by');g.click('#tab-dunya');S('dunya');g.click('.act [data-x]')
             if t==17:
                 for k in'MDN':g.click('#g-'+k);S('st'+k);g.click('.act [data-x]')
-            if t in(12,) and g.locator('#bf').is_visible():g.click('#bf');S('fikir');g.click('.act [data-x]')
+            if t in(12,) and g.locator('#by').is_visible():g.click('#by');g.click('#tab-fikir') if g.locator('#tab-fikir').is_enabled() else None;S('fikir');g.click('.act [data-x]')
             if t in(6,16,22,28,36,44):
-                g.click('#bl');S('list%d'%t);g.locator('#in [data-r]').nth(random.randrange(g.locator('#in [data-r]').count())).click();S('rule%d'%t)
+                g.click('#by');g.click('#tab-list');S('list%d'%t);g.locator('#in [data-r]').nth(random.randrange(g.locator('#in [data-r]').count())).click();S('rule%d'%t)
                 o=g.locator('#in .op:not([disabled])[aria-pressed=false]')
                 if t==28 and g.locator('[data-free]').count():g.click('[data-free]')
                 elif o.count():o.nth(random.randrange(o.count())).click();g.click('#ok');S('ana%d'%t)
@@ -58,4 +58,4 @@ with P() as p:
             if t==25:g.reload();g.wait_for_selector('#dlg.pop[open]')
             g.click('#dlg .act .y');t+=1
         S('son');print(nm,t,er,g.inner_text('#h'),g.evaluate('document.documentElement.scrollWidth'),cs)
-        g.click('.act [data-x]');g.click('#bh');S('tarih');g.click('[data-kay]');S('kay');g.click('#dlg .hd [data-x]');g.click('#bh');g.click('#reset');g.click('#reset');print(g.inner_text('#h'))
+        g.click('.act [data-x]');g.click('#by');g.click('#tab-tarih');S('tarih');g.click('[data-kay]');S('kay');g.click('#dlg .hd [data-x]');g.click('#by');g.click('#tab-tarih');g.click('#reset');g.click('#reset');print(g.inner_text('#h'))
