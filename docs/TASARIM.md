@@ -6,7 +6,7 @@ Oyuncu bir halkın 72.000 yıllık serüveninde kural koyan iradedir, ama tanrı
 Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih yaşamak ve bedellerini görmektir.
 
 ## Tur ve zaman
-- 50 tur, 8 çağ: Ateş, Tohum, Bilgelik, ... , Ağ Çağı. Takvim `CAL` dizisinde; bir tur 10.000 yıldan 20 yıla kadar kısalır.
+- 73 tur, 8 çağ: Ateş, Tohum, Bilgelik, ... , Ağ Çağı. Takvim `CAL` dizisinde; bir tur 10.000 yıldan 20 yıla kadar kısalır (Aralık 2026: 50 turdan 73 tura çıktı, bkz. 13. madde).
 - Çağ geçişi bilgi birikimine (B) ve takvime bağlı; takvimin en çok bir-iki tur önüne geçilebilir.
 - Bazı kanunlar çağ başında henüz mümkün değildir (`LAG`: ör. kömürlü sanayi, anayasa, kadın erkek eşitliği).
 
@@ -78,3 +78,16 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 12. Kayıt taşıma (Aralık 2026): kayıt `BK2:` önekli base64 JSON kodu olarak kopyalanır ya da dosya olarak indirilir
    (indirme, Claude sayfasının çerçevesinde engellendiği için orada gizlenir). İçe aktarma onay ister; önceki oyun
    `bin-kusak-2-onceki` anahtarında saklanır ve geri dönülebilir.
+13. Daha çok tur ve sekmeli alt çubuk (Aralık 2026). Oyuncu "zaman çok hızlı akıyor, çok az müdahale edebiliyoruz" dedi.
+   Taş Çağı aynı kaldı; Tarım Çağı'ndan 1955'e kadar her çağ ince bölündü (Tarım 650, Bilgelik 225, Demir 108, Kervan 83,
+   Makine 45 yıl). Oyun 50 turdan 73 tura çıktı. Tarihin hızlanmaması için model eski takvime oranlandı: adım başına
+   işleyen olasılıklar `zP`, artışlar `zOf`, tur sayan süreler (kanunların çağ içinde gecikmesi, köleliğin sönmesi,
+   haraç süresi, yönetimin yaşı, eski düzene dönüş cezası) `dT` ile yıla bağlandı. İsyan da artık iki eski tur sürer;
+   uyarı kaç tur kaldığını söyler. Oyuncu karışmazsa toplum soruları eski sıklıkta çözer, kalan turlarda "karara
+   varamadı" der (bunsuz kendi kendine verilen kararlar eşitsizliği 9 puan, nüfusu %25 artırıyordu). Oyuncunun kararı
+   her tur işler, ama sorunun bir kezlik etkisi kısa turda orantılı küçülür (`qK`); kalıcı etkisi değişmez.
+   Sınama: eski kodla eski takvim, eski tablonun aynısını verdi. Yeni takvimle tablo gürültü içinde aynı; rıza
+   ortalaması 1955'te 36'dan 32'ye iner, 1995'te 36'dan 41'e çıkar; 1955 demokrasi payı %20'den %27'ye çıktı.
+   Eski kayıtlar açılırken her tur numarası aynı yıla düşen yeni tura taşınır (`toCal2`, u4.js).
+   Yönetim düğmesi kalktı; Kanunlar, Fikirler, Dünya ve Halkınız alt çubukta ayrı sekme. Fikirler'in üstündeki sayı
+   bakılmamış yeni düşünceleri, Dünya'daki ünlem savaş ya da haracı gösterir ve neden olduğunu yazar.

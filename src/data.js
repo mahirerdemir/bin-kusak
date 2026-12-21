@@ -12,8 +12,14 @@ const ERAS=[
  {n:'Ağ Çağı',x:'Kitle toplumu, bilgisayarlar ve bütün dünyayı saran sorunlar.'},
  {n:'Ufuk Çağı',x:'Yapay zekâ, değişen iklim ve insanın kendini yeniden tanımlaması.'}];
 // Takvim: her turun başlangıç yılı. Çağa girişiniz takvimden önce ya da sonra olabilir.
-const CAL=[[-70000,10000,6],[-10000,812,8],[-3500,385,7],[-800,185,7],[500,165,6],[1500,65,7],[1955,20,5],[2055,45,4]];
-const YEARS=CAL.flatMap(([a,d,n])=>Array.from({length:n},(_,i)=>{const y=a+i*d;return Math.abs(y)>2000&&y<0?Math.round(y/50)*50:Math.round(y/5)*5})).concat(2235),CALERA=CAL.flatMap(([,,n],i)=>Array(n).fill(i));
+const CAL=[[-70000,10000,6],[-10000,6500/12,12],[-3500,225,12],[-800,1300/12,12],[500,1000/12,12],[1500,45.5,10],[1955,20,5],[2055,45,4]];
+/* Model 50 turluk eski takvimle ayarlandı. Kısa turlar bu takvime oranlanır (zOf), böylece tur sayısı tarihi hızlandırmaz. */
+const CAL0=[[-70000,10000,6],[-10000,812,8],[-3500,385,7],[-800,185,7],[500,165,6],[1500,65,7],[1955,20,5],[2055,45,4]];
+const yearsOf=C=>C.flatMap(([a,d,n])=>Array.from({length:n},(_,i)=>{const y=a+i*d;return Math.abs(y)>2000&&y<0?Math.round(y/50)*50:Math.round(y/5)*5})).concat(2235),eraOf=C=>C.flatMap(([,,n],i)=>Array(n).fill(i)),YEARS=yearsOf(CAL),CALERA=eraOf(CAL),YEARS0=yearsOf(CAL0),CALERA0=eraOf(CAL0);
+// OT: bir yılın eski takvimdeki (kesirli) tur sırası. Y0L: o yılda eski turun kaç yıl sürdüğü.
+const i0=y=>{let i=0;while(i<YEARS0.length-2&&YEARS0[i+1]<=y)i++;return i},OT=y=>{const i=i0(y);return i+Math.max(0,Math.min(1,(y-YEARS0[i])/(YEARS0[i+1]-YEARS0[i])))},Y0L=y=>{const i=i0(y);return YEARS0[i+1]-YEARS0[i]};
+// dT: iki tur arasındaki süre, eski tur cinsinden
+const dT=(s,t0)=>OT(YEARS[s.t]??2235)-OT(YEARS[t0]??2235);
 const TURNS=CALERA.length;
 const VN={F:'Geçim',S:'Birlik',A:'Adalet',H:'Özgürlük',E:'Doğa',D:'Devlet',M:'Rıza'};
 // Hangi gösterge hangi çağda ekrana gelir

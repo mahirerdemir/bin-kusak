@@ -3,7 +3,7 @@
 Kullanıcıyla Türkçe konuş. Oyundaki bütün metinler Türkçedir; yeni metni de Türkçe yaz.
 
 ## Oyun ne?
-İlk insandan (MÖ 70.000) geleceğe (2235) uzanan, 50 turluk, kanun koymaya dayalı bir toplum simülasyonu.
+İlk insandan (MÖ 70.000) geleceğe (2235) uzanan, 73 turluk, kanun koymaya dayalı bir toplum simülasyonu.
 Civilization gibi tarih boyunca ilerler ama oyuncu bina ya da asker seçmez; Democracy serisi gibi kural koyar.
 Toplum oyuncu olmadan da kendi kendine yürür: gruplar, iklim, salgın, fetih ve seçkin rekabeti düzeni değiştirir.
 Oyuncu "deus ex machina" gibidir: en çok dört **ana kural** koyar; kuralın ne kadar uygulanacağını toplum belirler.
@@ -39,6 +39,7 @@ Derleme adımı ve kütüphane yok: düz HTML, CSS ve JavaScript. Yazı tipleri 
   `leaning()` oyuncu karışmazsa sorunun nasıl çözüleceği.
 - Kanun durumu: `s.laws` kâğıttaki kural, `s.prac` sahadaki eski uygulama, `s.imp` uygulanma yüzdesi, `s.guard` oyuncunun ana kuralları (en çok `MAXG`=4), `s.hab` alışkanlık.
 - `step(s)` bir tur, `run(s)` önemli bir şey olana kadar en çok 5 tur ilerletir.
+- Takvim (`CAL`) 73 tur, ama model 50 turluk eski takvimle (`CAL0`) ayarlı. Adım başına işleyen her olasılık ve artış `zOf(s)` (kısa turun eski tura oranı) ile ölçeklenir; tur farkı gereken yerde `dT()` eski tur cinsinden süre verir. **Yeni bir süreç eklerken tur sayma: `zP`, `dT` ya da `yrs` kullan.** Oyuncusuz toplum soruları eski sıklıkta çözer (`qK`), oyuncunun kararı her tur işler.
 - Tarihsel süreçler `m2.js` içinde: iklim takvimi (`CLIM`), iktidar değişimi (onar yıllık adımlar), demokrasinin yıkılması (`demR`),
   zorla çalıştırılanlar (`kulT`), fetih ve haraç (`s.vas`), salgın, seçkin birikimi (`s.el`), demografik dönüşüm.
 - Rastgelelik `rnd(s)` ile tohumludur; aynı tohum aynı tarihi verir.
@@ -52,7 +53,7 @@ Yeni kanun, soru ya da sarsıntı eklemek için çoğu zaman yalnızca `src/data
 npm run build    # dist/ üret
 npm test         # içerik doğrulama + 8 bot stratejisiyle 60'ar oyun. "içerik []" çıkmalı
 npm run tarih    # oyuncusuz 1000 tarih: yıllara göre ortanca değerler, yönetim ömrü, demokrasi payı, fetih
-npm run oyna     # tarayıcıda telefon ve masaüstü boyunda 50 tur oynar, ekran görüntüleri tests/ekran/ içine
+npm run oyna     # tarayıcıda telefon ve masaüstü boyunda bütün oyunu (73 tur) oynar, ekran görüntüleri tests/ekran/ içine
 npm run eski     # eski kayıtların açıldığını sınar
 ```
 Tarayıcı testleri için bir kez: `pip install playwright` ve `python -m playwright install chromium`.
