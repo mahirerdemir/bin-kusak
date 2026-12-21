@@ -14,7 +14,7 @@ function hud(){const yer=s.ph=='yer',K=KW(),t=target(s),br=breakAt(s),R=regs(s).
  const b=$('bot').offsetHeight,t1=$('top').offsetHeight;if(b!=bot0||t1!=top0)size();else pins();coach()}
 let adv_=null;
 // Panellerin açık/kapalı durumu oyun kaydından ayrı tutulur
-const UI=(()=>{try{return JSON.parse(localStorage.getItem('bin-kusak-ui'))||{}}catch(e){return{}}})(),uiSave=()=>{try{localStorage.setItem('bin-kusak-ui',JSON.stringify(UI))}catch(e){}};
+const UI=(()=>{try{return JSON.parse(localStorage.getItem('bin-kusak-ui'))||{}}catch(e){return{}}})(),uiSave=()=>{try{localStorage.setItem('bin-kusak-ui',JSON.stringify(UI))}catch(e){}};if(UI.lab!=null)lab=UI.lab;
 // Üstüne gelince açıklama kutusu: yalnız fareli cihazlarda
 {const T=document.createElement('div');T.id='tip';T.hidden=true;document.body.append(T);const fine=matchMedia('(hover:hover) and (pointer:fine)');let on=null;
  addEventListener('mousemove',e=>{const el=fine.matches&&e.target.closest?.('[data-tip]')||null;if(el!==on){on=el;T.hidden=!el;if(el)T.textContent=el.dataset.tip}if(T.hidden)return;const w=T.offsetWidth,h=T.offsetHeight,x=e.clientX+w+24>innerWidth?e.clientX-w-16:e.clientX+16,y=Math.min(innerHeight-h-8,Math.max(8,e.clientY+14));T.style.left=x+'px';T.style.top=y+'px'});
@@ -76,7 +76,7 @@ function trendLine(t){const M=['F','S','A','E','H'].filter(vis).map(k=>({k,d:t[k
  return`<span><b>Gidişat:</b> ${up(Z.join('; '))}.</span><button data-v="${M[0].k}">Neden?</button>`}
 // --- Rehber: her kural ilk gerektiği anda, tek tek anlatılır
 const COACH=[
- ['ilk',()=>s.t==0&&s.pick==null,'#ev','Onlar yaşar, siz ana kuralı koyarsınız','Ateş başında 320 kişi. Siz olmasanız da avlanır, çoğalır, kavga eder ve karar verirler. Siz yalnızca gidişatı değiştirecek ana kuralları koyarsınız. İlk soru için kırmızı işarete dokunun. Oyunun bütün kuralları sağdaki ? düğmesinde.',1],
+ ['ilk',()=>s.t==0&&s.pick==null,'#ev','Onlar yaşar, siz ana kuralı koyarsınız','Ateş başında 320 kişi. Siz olmasanız da avlanır, çoğalır, kavga eder ve karar verirler. Siz yalnızca gidişatı değiştirecek ana kuralları koyarsınız. İlk soru için kırmızı işarete dokunun. Oyunun bütün kuralları Halkınız sekmesinde, “Nasıl oynanır?” altında.',1],
  ['ilerle',()=>s.t==0&&s.pick!=null,'#go','Zamanı ilerletin','Kararınız hazır. Zamanı ilerletene kadar değiştirebilirsiniz.',1],
  ['uc',()=>s.t==1,'#sg','Dört şeye bakın','Geçim, birlik, adalet ve özgürlük. Sarı çubuk bugünü, beyaz çizgi bu düzenle nereye gittiğini gösterir. Üstüne dokununca nedenlerini görürsünüz.'],
  ['riza',()=>s.t==1,'#g-M','Hepsi rızaya çıkar','Halk düzeni haklı bulursa sizi taşır. Rıza çizginin altında iki tur kalırsa isyan çıkar ve düzen çöker.'],

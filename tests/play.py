@@ -32,7 +32,7 @@ with P() as p:
                 elif o.count() and g.locator('#ok').count(): o.nth(random.randrange(o.count())).click();g.click('#ok')
                 else: g.locator('.act [data-x]').first.click()
             if t==9:
-                S('dene1');g.click('#tb-list');S('dene2');g.click('.act [data-x]');g.click('#tb-tarih');S('dene3');g.keyboard.press('Escape');g.click('#zhelp');S('nasil');g.click('.act [data-x]')
+                S('dene1');g.click('#tb-list');S('dene2');g.click('.act [data-x]');g.click('#tb-tarih');S('dene3');g.click('[data-nasil]');S('nasil');g.click('.act [data-x]')
             if t==15:g.click('#tb-dunya');S('dunya');g.click('.act [data-x]')
             if t==17:
                 for k in'MDN':g.click('#g-'+k);S('st'+k);g.click('.act [data-x]')
