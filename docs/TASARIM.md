@@ -53,3 +53,7 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 5. Anekdot kararlar kaldırıldı, araştırmaya dayalı kurucu sorular geldi.
 6. Toplum kendi kendine yürüyor, oyuncu ana kural koyuyor.
 7. Model tarihe göre sertleştirildi: demokrasinin yıkılması, fetih, zorla çalıştırma, ataerkillik, sınırda geçim.
+8. İlk beta testçisi (Aralık 2026): durum ana ekranda görünmeli, kaynak yönetimi belirsiz, kararların etkisi hemen ve sonra görülmeli,
+   ayrıntılı anlatım. Yapılanlar: toprağın beslediği nüfus gerçek bir sınır oldu (sanayide verim artışı `YLD`, fazlası "dışarıdan"),
+   nüfus kutusunda çubuk ve beyaz çizgi, ana ekranda "Gidişat" satırı, tur özetinde "Kararınızın etkisi", Tarih ekranında
+   kararların ve ana kuralların bugünkü etkisi, "Nasıl oynanır?" ekranı (? düğmesi).

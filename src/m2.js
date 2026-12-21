@@ -11,10 +11,15 @@ const active=s=>SLOTS.filter(x=>open_(s,x[0])).map(x=>s.laws[x[0]]);
 // [kanun, ağırlık]: kâğıttaki kural ile sahadaki eski uygulamanın karışımı
 const parts=s=>SLOTS.filter(x=>open_(s,x[0])).flatMap(([k])=>{const i=(s.imp?.[k]??92)/100,o=s.prac?.[k];return o&&o!=s.laws[k]&&i<.97?[[s.laws[k],i],[o,1-i]]:[[s.laws[k],1]]});
 // Bölge başına kişi: yaklaşık 40.000 km² için avcı-toplayıcıda 0,05, ilk çiftçide 1, sanayi öncesi tarımda 7-25, bugün 150 kişi/km²
-const KB=[2000,40000,220000,400000,560000,900000,1600000,2100000];
-function cap(s,L,at){const W=wo(s),one=id=>{const k=+(LAW[id].fx.match(/K\*([\d.]+)/)||[0,1])[1];let y=1;if(id=='avci')y=s.yer=='kiyi'?2:1;if(id=='kok')y=s.yer=='orman'?1.6:.72;if(id=='tahil'||id=='sulama')y=s.yer=='orman'?.8:s.yer=='kiyi'?.9:1;return(s.era?k:1)*y};
- const a=regs(s).reduce((t,i)=>t+W.R[i].k,0),i=(s.imp?.gec??92)/100,o=s.prac?.gec,m=L?one(L):o&&o!=s.laws.gec&&i<.97?one(s.laws.gec)*i+one(o)*(1-i):one(s.laws.gec);
- return KB[s.era]*m*Math.pow(a,.95)*(.5+.5*Math.min(1,s.E/70))*(1-Math.min(.35,s.C*.07))*(s.cf||1)}
+const KB=[3000,40000,220000,400000,620000,1300000,1600000,2100000];
+// Sanayi çağında verim artışı: gübre, makine ve yeni tohumla aynı toprak daha çok insan besler. Dünya tahıl verimi 1950-2000 arasında yaklaşık 2,6 katına çıktı (FAO).
+const YLD=[[1800,1],[1900,1.4],[1950,1.7],[2000,2.8],[2050,3],[2235,3.1]];
+const yld=y=>{if(y<=YLD[0][0])return 1;for(let i=1;i<YLD.length;i++){const[a,u]=YLD[i-1],[b,v]=YLD[i];if(y<=b)return u+(v-u)*(y-a)/(b-a)}return YLD[YLD.length-1][1]};
+// Toprağın beslediği nüfusun çarpanları. cap() bunları çarpar; ekran aynı çarpanları gösterir.
+function capF(s,L){const W=wo(s),one=id=>{const k=+(LAW[id].fx.match(/K\*([\d.]+)/)||[0,1])[1];let y=1;if(id=='avci')y=s.yer=='kiyi'?2:1;if(id=='kok')y=s.yer=='orman'?1.6:.72;if(id=='tahil'||id=='sulama')y=s.yer=='orman'?.8:s.yer=='kiyi'?.9:1;return(s.era?k:1)*y};
+ const R=regs(s),a=R.reduce((t,i)=>t+W.R[i].k,0),i=(s.imp?.gec??92)/100,o=s.prac?.gec,m=L?one(L):o&&o!=s.laws.gec&&i<.97?one(s.laws.gec)*i+one(o)*(1-i):one(s.laws.gec);
+ return{base:KB[s.era],yl:s.era>4?yld(YEARS[s.t]??2235):1,m,a,n:R.length,e:.5+.5*Math.min(1,s.E/70),c:1-Math.min(.35,s.C*.07),cf:s.cf||1}}
+function cap(s,L){const f=capF(s,L);return f.base*f.yl*f.m*Math.pow(f.a,.95)*f.e*f.c*f.cf}
 // Kaç bölge yönetilebilir? Hem bugünkü güce hem gidişata bakar, küçüğünü alır: ekrandaki "yeterli" sözü sonradan bozulmaz.
 const capR=D=>1+Math.floor(D/13);
 const room=s=>capR(Math.min(s.D,target(s).D.v)-(s.yonAt!=null||s.t>4?3.5:0));
@@ -54,12 +59,16 @@ const CLIM=[[-27000,-17000,.74,'Buzul Çağı’nın en soğuk dönemi'],[-10900
 function climate(s,t=s.t){const a=YEARS[t],b=YEARS[t+1]??a+30,len=b-a;let f=1,n='',best=0;for(const[x,y,k,l]of CLIM){const ov=Math.max(0,Math.min(b,y)-Math.max(a,x))/len;if(ov<=0)continue;const sev=(s.yer=='orman'||s.yer=='kiyi')&&k<1&&a>-9000?.45:1;f+=(k-1)*Math.min(1,ov*1.4)*sev;if(ov>best){best=ov;n=l}}return{f,n:best>.18?n:''}}
 // --- Gidişat: her göstergenin yöneldiği düzey ve nedenleri
 const BASE={S:[58,52,45,43,43,44,45,46],A:[71,54,47,43,43,39,42,40],H:[60,55,47,45,46,49,55,55],E:[90,90,90,90,90,90,90,90],D:[6,16,27,33,37,44,50,54]};
-const EN={S:'Çağın ortak bağları',A:'Çağın servet birikimi',H:'Çağın alışkanlıkları',E:'Kendi halindeki doğa',D:'Çağın yönetim araçları'};
+const EN={F:'Çağın temel geçimi',S:'Çağın ortak bağları',A:'Çağın servet birikimi',H:'Çağın alışkanlıkları',E:'Kendi halindeki doğa',D:'Çağın yönetim araçları'};
+// Kurucu bir kararın bugün gidişata kattığı: iki çağ geçince etkisi azalır, yarım uygulanan karar yarım etki eder.
+const markFx=(s,m)=>{const f=(s.era-m.era>1?.6:1)*(m.w||1);return fx(s,m.fx).filter(([k,o])=>VN[k]&&o!='*').map(([k,o,v])=>[k,v*f*(k=='D'?.65:1)])};
+// Ana kuralın bugün gidişata kattığı (uygulanma payıyla)
+const lawFx=(s,slot)=>parts(s).filter(([id])=>id==s.laws[slot]).flatMap(([id,q])=>fx(s,LAW[id].fx).filter(([k,o])=>VN[k]&&o!='*').map(([k,o,v])=>[k,v*q]));
 function target(s){const T={},K=cap(s),e=s.era,R=regs(s).length,tr=s.P.filter(p=>p.trade&&!p.dead).length,wars=s.P.filter(p=>p.war&&!p.dead).length;
- for(const k in BASE)T[k]=[[EN[k],BASE[k][e]]];T.F=[['Çağın ortalama geçimi',[50,46,43,42,42,44,54,56][e]],[s.N>K?'Nüfus toprağı aştı':'Nüfus için yer var',cl(42*(1-s.N/K),-32,22)]];T.M=[];
- for(const[id,q]of parts(s))for(const[k,o,v]of fx(s,LAW[id].fx))if(T[k]&&o!='*')T[k].push([lname(id,e)+(id!=s.laws[LAW[id].slot]?' (eski uygulama)':''),v*q]);
+ for(const k in BASE)T[k]=[[EN[k],BASE[k][e]]];T.F=[[EN.F,[50,46,43,42,42,36,37,34][e]],[s.N>K?(e>4?'Gıdanın bir kısmı dışarıdan':'Nüfus toprağı aştı'):'Nüfus için yer var',cl(42*(1-s.N/K),e>4?-40:-45,22)]];T.M=[];
+ for(const[id,q]of parts(s))for(const[k,o,v]of fx(s,LAW[id].fx))if(T[k]&&o!='*')T[k].push([lname(id,e)+(id!=s.laws[LAW[id].slot]?' (eski uygulama)':s.guard?.[LAW[id].slot]?' (ana kuralınız)':''),v*q]);
  // kurucu kararların kalıcı izi
- for(const th in s.marks||{}){const m=s.marks[th],f=(s.era-m.era>1?.6:1)*(m.w||1);for(const[k,o,v]of fx(s,m.fx))if(T[k])T[k].push([m.l,v*f*(k=='D'?.65:1)])}
+ for(const th in s.marks||{}){const m=s.marks[th];for(const[k,v]of markFx(s,m))if(T[k])T[k].push(['Karar: '+m.l,v])}
  if(tr){T.F.push(['Ticaret',tr*3])}if(wars){T.F.push(['Savaş',-9*wars]);T.S.push(['Ortak tehlike',7]);T.D.push(['Savaş için örgütlenme',5])}
  if(s.el>12){T.M.push(['Makam bekleyen seçkinler',-s.el*.17]);T.S.push(['Seçkin rekabeti',-s.el*.09])}if(s.cf&&s.cf<.96)T.F.push(['Kötü iklim',-(1-s.cf)*40]);
  if(s.kul>3){T.A.push(['Zorla çalıştırılanlar',-s.kul*.2]);T.H.push(['Zorla çalıştırılanlar',-s.kul*.18]);T.F.push(['Zorla alınan emek',s.kul*.08])}if(s.vas){T.F.push(['Haraç',-7]);T.H.push(['Yabancı egemenliği',-12]);T.D.push(['Yabancı egemenliği',-8]);T.M.push(['Yabancı egemenliği',-8]);T.S.push(['Yabancıya karşı birlik',5])}
@@ -122,8 +131,8 @@ const eraLeft=s=>{if(s.era>6)return 0;const c=CALERA.indexOf(s.era+1)-s.t;return
 function step(s){const W=wo(s),b={N:s.N,B:s.B};for(const k in VN)b[k]=s[k];const news=[],cal=CALERA[s.t],e0=s.era,shock={},sh=(k,l,v)=>{(shock[k]=shock[k]||[]).push([l,v])};let head='',tail='';const yrs=(YEARS[s.t+1]??YEARS[s.t]+30)-YEARS[s.t],pace=x=>1-Math.exp(-yrs/x);
  const apply=(st,l)=>{for(const[k,o,v]of fx(s,st)){if(k=='L'){const id=lawFrom(s,v),sl=id&&LAW[id].slot;if(id&&!(auto&&s.guard[sl])){const o=s.laws[sl];shift(s,sl,id);if(!auto&&guards(s).length<MAXG)s.guard[sl]=s.t+1;if(LAW[id].idea)s.known[LAW[id].idea]=1;if(open_(s,LAW[id].slot))news.push(lname(o,s.era)+' yerine '+low(lname(id,s.era))+' geldi.')}}else if(k.startsWith('i:')){const i=k.slice(2);if(IDEA[i].a<=s.era+1&&(s.ideas[i]||Object.keys(s.ideas).length<3))s.ideas[i]=cl((s.ideas[i]||0)+v)}else if(k=='N')s.N*=1+v/100;else if(k=='B')s.B=Math.max(0,s.B+v);else if(k=='C')s.C=Math.max(0,s.C+v);else if(k=='r')s.P.forEach(p=>{if(p.met)p.rel=cl(p.rel+v,-100,100)});else if(k=='X')s.conq+=v;else sh(k,l,v)}};
  // 1. karar: oyuncu verir, vermezse toplum kendi güç dengesine göre karar verir
- const ln=leaning(s);let auto=false;if(s.pick==null){auto=true;if(s.ev=='ulku')s.pick=-1;else{const z=ln.L.map(x=>({i:x.i,v:x.v+(rnd(s)-.5)*7})).sort((a,b)=>b.v-a.v)[0];s.pick=z.i}}
- if(s.ev=='ulku'){if(s.pick>=0){s.aim=AIMS[s.pick][0];head='Ülkü seçildi: '+AIMS[s.pick][1]}else{head='Halk kendi yoluna devam etti';s.aimSkip=s.t}}else{const e=evo(s),o=e.o[s.pick];head=(auto?'Toplum karar verdi. ':'')+e.n+(e.n.endsWith('?')?' ':': ')+tx(s,o[0]);apply(o[1],e.n);if(e.q){s.marks=s.marks||{};const old=s.marks[e.th];if(old&&old.q+old.l!=e.id+o[0]&&s.t-old.t>4){const c=-Math.min(6,Math.round((s.t-old.t)*.5));sh('M','Eski düzenden vazgeçmek',c);news.push('“'+old.l+'” düzeninden çıkarı olanlar direndi.')}if(o[2]){const me=ln.L.find(x=>x.i==s.pick).v,w=auto?1:cl(1+(me-ln.L[0].v)*.03+(s.D-30)*.002,.4,1);s.marks[e.th]={l:o[0],q:e.id,fx:o[2],t:s.t,era:s.era,w};if(w<.65)news.push('Kararınız yarım uygulanıyor: toplumun ağırlığı başka yöndeydi.')}else delete s.marks[e.th]}}
+ const ln=leaning(s);let auto=false,dec=null;if(s.pick==null){auto=true;if(s.ev=='ulku')s.pick=-1;else{const z=ln.L.map(x=>({i:x.i,v:x.v+(rnd(s)-.5)*7})).sort((a,b)=>b.v-a.v)[0];s.pick=z.i}}
+ if(s.ev=='ulku'){if(s.pick>=0){s.aim=AIMS[s.pick][0];head='Ülkü seçildi: '+AIMS[s.pick][1]}else{head='Halk kendi yoluna devam etti';s.aimSkip=s.t}}else{const e=evo(s),o=e.o[s.pick];head=(auto?'Toplum karar verdi. ':'')+e.n+(e.n.endsWith('?')?' ':': ')+tx(s,o[0]);dec={n:e.n,l:tx(s,o[0]),th:e.q&&o[2]?e.th:null,auto};apply(o[1],e.n);if(e.q){s.marks=s.marks||{};const old=s.marks[e.th];if(old&&old.q+old.l!=e.id+o[0]&&s.t-old.t>4){const c=-Math.min(6,Math.round((s.t-old.t)*.5));sh('M','Eski düzenden vazgeçmek',c);news.push('“'+old.l+'” düzeninden çıkarı olanlar direndi.')}if(o[2]){const me=ln.L.find(x=>x.i==s.pick).v,w=auto?1:cl(1+(me-ln.L[0].v)*.03+(s.D-30)*.002,.4,1);s.marks[e.th]={l:o[0],q:e.id,fx:o[2],t:s.t,era:s.era,w};if(w<.65)news.push('Kararınız yarım uygulanıyor: toplumun ağırlığı başka yöndeydi.')}else delete s.marks[e.th]}}
  if(s.chg)head+='. '+(s.era<2?'Yeni töre: ':'Yeni kanun: ')+low(lname(s.laws[s.chg.k],s.era));
  for(const[id,q]of parts(s))for(let[k,o_,v]of fx(s,LAW[id].fx)){v*=q;if(k=='C')s.C=Math.max(0,s.C+v);if(k=='r')s.P.forEach(p=>{if(p.met)p.rel=cl(p.rel+v,-100,100)})}
  // 1b. iklim
@@ -190,7 +199,7 @@ function step(s){const W=wo(s),b={N:s.N,B:s.B};for(const k in VN)b[k]=s[k];const
   if(s.era==6){if(s.laws.gec=='fabrika'&&rnd(s)<.6)shift(s,'gec','petrol');if(s.laws.pay=='kole')shift(s,'pay','ozel')}
   news.unshift(ERAS[s.era].n+' başladı.'+(sw.length?' Eskiyen düzenler değişti: '+sw.join('; ')+'.':''))}else s.B=Math.min(s.B,COST[s.era]);
  const d={};for(const k in VN)d[k]=Math.round(s[k])-Math.round(b[k]);d.N=Math.round((s.N/b.N-1)*100);
- s.log.unshift({t:s.t,head,tail,news,d});s.hist.push([s.N,s.F,s.E,s.S,s.M,s.A,s.H,s.D,s.era].map(v=>v>100?Math.round(v):+v.toFixed(1)));s.last={b,e0,head,tail,news};s.t++;s.chg=null;s.pick=null;s.act=null;
+ s.log.unshift({t:s.t,head,tail,news,d});s.hist.push([s.N,s.F,s.E,s.S,s.M,s.A,s.H,s.D,s.era].map(v=>v>100?Math.round(v):+v.toFixed(1)));s.last={b,e0,head,tail,news,dec,chg:s.chg?.k||null};s.t++;s.chg=null;s.pick=null;s.act=null;
  if(s.N<60)s.over='yok';else if(s.t>=TURNS)s.over='son';else draw(s)}
 // Karışmadan ilerle: önemli bir şey olana kadar toplum kendi yürür
 function run(s,max=5){const b0={N:s.N,B:s.B};for(const k in VN)b0[k]=s[k];const t0=s.t,e0=s.era,g0=guards(s).length;let why='';for(let i=0;i<max&&!s.over&&!why;i++){const c=s.col,f=s.fall||0,e=s.era;step(s);why=s.col>c?'Düzen çöktüğü için durduk.':s.warn?'Halk isyanın eşiğinde, o yüzden durduk.':s.era>e?'Yeni bir çağ başladığı için durduk.':guards(s).length<g0?'Bir ana kuralınız düştüğü için durduk.':s.vas?.t==s.t-1?'Fethedildiğiniz için durduk.':(s.fall||0)>f&&s.t-t0>2?'İktidar el değiştirdiği için durduk.':s.P.some(p=>p.war==1)?'Savaş çıktığı için durduk.':s.ev!='ulku'&&s.t-t0>2&&leaning(s).gap<1?'Toplum yeni soruda ikiye bölündüğü için durduk.':''}s.last={...s.last,b:b0,e0,from:t0,why};return s.t-t0}

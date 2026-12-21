@@ -32,10 +32,10 @@ with P() as p:
                 elif o.count() and g.locator('#ok').count(): o.nth(random.randrange(o.count())).click();g.click('#ok')
                 else: g.locator('.act [data-x]').first.click()
             if t==9:
-                S('dene1');g.click('#bl');S('dene2');g.click('.act [data-x]');g.click('#bh');S('dene3');g.keyboard.press('Escape')
+                S('dene1');g.click('#bl');S('dene2');g.click('.act [data-x]');g.click('#bh');S('dene3');g.keyboard.press('Escape');g.click('#zhelp');S('nasil');g.click('.act [data-x]')
             if t==15:g.click('#bd');S('dunya');g.click('.act [data-x]')
             if t==17:
-                for k in'MD':g.click('#g-'+k);S('st'+k);g.click('.act [data-x]')
+                for k in'MDN':g.click('#g-'+k);S('st'+k);g.click('.act [data-x]')
             if t in(12,) and g.locator('#bf').is_visible():g.click('#bf');S('fikir');g.click('.act [data-x]')
             if t in(6,16,22,28,36,44):
                 g.click('#bl');S('list%d'%t);g.locator('#in [data-r]').nth(random.randrange(g.locator('#in [data-r]').count())).click();S('rule%d'%t)
