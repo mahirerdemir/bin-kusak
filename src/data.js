@@ -12,10 +12,12 @@ const ERAS=[
  {n:'Ağ Çağı',x:'Kitle toplumu, bilgisayarlar ve bütün dünyayı saran sorunlar.'},
  {n:'Ufuk Çağı',x:'Yapay zekâ, değişen iklim ve insanın kendini yeniden tanımlaması.'}];
 // Takvim: her turun başlangıç yılı. Çağa girişiniz takvimden önce ya da sonra olabilir.
-const CAL=[[-70000,10000,6],[-10000,6500/12,12],[-3500,225,12],[-800,1300/12,12],[500,1000/12,12],[1500,45.5,10],[1955,20,5],[2055,45,4]];
+const CAL=[[-70000,10000,6],[-10000,6500/12,12],[-3500,225,12],[-800,1300/12,12],[500,1000/12,12],[1500,45.5,10],[1955,10,10],[2055,30,6]];
+// CAL2: Aralık 2026 ortasına kadarki 73 turluk takvim (eski kayıtları taşımak için)
+const CAL2=[[-70000,10000,6],[-10000,6500/12,12],[-3500,225,12],[-800,1300/12,12],[500,1000/12,12],[1500,45.5,10],[1955,20,5],[2055,45,4]];
 /* Model 50 turluk eski takvimle ayarlandı. Kısa turlar bu takvime oranlanır (zOf), böylece tur sayısı tarihi hızlandırmaz. */
 const CAL0=[[-70000,10000,6],[-10000,812,8],[-3500,385,7],[-800,185,7],[500,165,6],[1500,65,7],[1955,20,5],[2055,45,4]];
-const yearsOf=C=>C.flatMap(([a,d,n])=>Array.from({length:n},(_,i)=>{const y=a+i*d;return Math.abs(y)>2000&&y<0?Math.round(y/50)*50:Math.round(y/5)*5})).concat(2235),eraOf=C=>C.flatMap(([,,n],i)=>Array(n).fill(i)),YEARS=yearsOf(CAL),CALERA=eraOf(CAL),YEARS0=yearsOf(CAL0),CALERA0=eraOf(CAL0);
+const yearsOf=C=>C.flatMap(([a,d,n])=>Array.from({length:n},(_,i)=>{const y=a+i*d;return Math.abs(y)>2000&&y<0?Math.round(y/50)*50:Math.round(y/5)*5})).concat(2235),eraOf=C=>C.flatMap(([,,n],i)=>Array(n).fill(i)),YEARS=yearsOf(CAL),CALERA=eraOf(CAL),YEARS0=yearsOf(CAL0),YEARS2=yearsOf(CAL2),CALERA0=eraOf(CAL0);
 // OT: bir yılın eski takvimdeki (kesirli) tur sırası. Y0L: o yılda eski turun kaç yıl sürdüğü.
 const i0=y=>{let i=0;while(i<YEARS0.length-2&&YEARS0[i+1]<=y)i++;return i},OT=y=>{const i=i0(y);return i+Math.max(0,Math.min(1,(y-YEARS0[i])/(YEARS0[i+1]-YEARS0[i])))},Y0L=y=>{const i=i0(y);return YEARS0[i+1]-YEARS0[i]};
 // dT: iki tur arasındaki süre, eski tur cinsinden
@@ -171,7 +173,7 @@ const AIMS=[['adil','Adil toplum','En yoksulun da karnı tok, başı dik olsun',
 const HIND={n:'2.000',r:[
  ['Yönetimin ömrü','Ortalama 209, ortanca 170 yıl','41 imparatorlukta ortalama 220 yıl, 324 devlette en sık yaklaşık 200 yıl'],
  ['Demokrasi','1890’da %6, 1955’te %22, 1995’te %48','1900 öncesinde %10’un altında, 1960-1990 arasında %30-40, 2000’de yaklaşık %50'],
- ['Demokrasi yıkılışı','Toplumların %78’inde en az bir kez','Yoksul ülkede sık, zengin ülkede çok nadir. Oyunda da geçim ve okul korur'],
+ ['Demokrasi yıkılışı','Toplumların yaklaşık %80’inde en az bir kez','Yoksul ülkede sık, zengin ülkede çok nadir. Oyunda da geçim ve okul korur'],
  ['Fetih','Toplumların %68’i en az bir kez fethedildi','Doğrudan karşılaştırılabilecek bir oran bulamadık'],
  ['Kadın erkek tam eşitlik','1995’te %8','2022’de 190 ekonominin 14’ü, yani %7'],
  ['Özgür olmayanlar','İmparatorluk çağında nüfusun yaklaşık %12-17’si, sanayiyle birlikte azalır','Kölelik yakın dönem toplum kayıtlarında Afrika’da %80, Akdeniz çevresinde %61, Güney Amerika’da %27 oranında görülür. Nüfus payı için genel bir ölçüm yok'],

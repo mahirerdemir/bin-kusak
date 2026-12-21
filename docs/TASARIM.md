@@ -6,7 +6,7 @@ Oyuncu bir halkın 72.000 yıllık serüveninde kural koyan iradedir, ama tanrı
 Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih yaşamak ve bedellerini görmektir.
 
 ## Tur ve zaman
-- 73 tur, 8 çağ: Ateş, Tohum, Bilgelik, ... , Ağ Çağı. Takvim `CAL` dizisinde; bir tur 10.000 yıldan 20 yıla kadar kısalır (Aralık 2026: 50 turdan 73 tura çıktı, bkz. 13. madde).
+- 80 tur, 8 çağ: Ateş, Tohum, Bilgelik, ... , Ağ Çağı. Takvim `CAL` dizisinde; bir tur 10.000 yıldan 10 yıla kadar kısalır (Aralık 2026: 50 turdan 73 tura çıktı, bkz. 13. madde).
 - Çağ geçişi bilgi birikimine (B) ve takvime bağlı; takvimin en çok bir-iki tur önüne geçilebilir.
 - Bazı kanunlar çağ başında henüz mümkün değildir (`LAG`: ör. kömürlü sanayi, anayasa, kadın erkek eşitliği).
 
@@ -45,7 +45,7 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
   Moore 1966); modelde bu güç kayması yok. Eklemek güç dengesinin temelini değiştirir.
 - Kadın erkek tam eşitlik 1995'te %8: tarihte 2022'de bile %7. Erken geliyor.
 - Sanayi çağında nüfus toprağın beslediğinin ortanca 1,2-1,6 katı (fazlası dışarıdan); verim artışı (`YLD`) FAO tahıl verimi eğilimine göre kaba ayardır.
-- Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%78) oranları için karşılaştırılabilir veri bulunamadı.
+- Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%78; 80 turla %80-84) oranları için karşılaştırılabilir veri bulunamadı.
 - Özgür olmayanların nüfus payı (imparatorluklarda %12–17) tahmindir.
 - 2026 sonrası varsayımdır.
 - Kurucu soru notlarındaki ölçümler Aralık 2026’da yayımlanmış kaynaklarla karşılaştırıldı (`SRCQ`). Sarsıntı notları genel tarih bilgisidir; kaynak listesine ayrıca eklenmedi.
@@ -119,3 +119,9 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    temel gelir (Kangas ve ark. 2020), uzay kaynakları (Dış Uzay Antlaşması 1967). İki oyunun olay benzerliği %47;
    tarih tablosu sapmadı (1955 demokrasi payı bu ölçümde %27, gürültü aralığında; 1995 rıza ortancası 41 ile 54
    arasında iki kümeye bölünüyor, ölçümden ölçüme sıçraması sapma değil).
+17. Ağ ve Ufuk çağlarına daha çok tur (Aralık 2026): Ağ Çağı 5x20 yıl yerine 10x10 yıl, Ufuk Çağı 4x45 yıl yerine
+   6x30 yıl; oyun 73 turdan 80 tura çıktı. Bu çağlarda oyun başına olay 4,9 -> 9,0 ve 3,6 -> 6,1. 1955 öncesi tarih
+   birebir aynı. Demokrasinin en az bir kez yıkıldığı tarihler %78'den %80-84'e çıktı: olasılıklar yıla göre ölçekli,
+   ama kısa turda bir alan bir yüzyılda birkaç kez değişebiliyor (darbe ve geri dönüş zinciri); 45 yıllık turda en çok
+   bir kez değişiyordu. Bu bir sayma hatası değil, ince takvimin sonucu; artış çoğunlukla 2055 sonrası (kurgusal gelecek).
+   73 turluk kayıtlar `toCal(s,YEARS2)` ile yıl üzerinden taşınır (cal:3).
