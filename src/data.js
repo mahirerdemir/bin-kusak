@@ -198,6 +198,18 @@ const SRC=[
  ['Demokrasi verileri, Our World in Data','https://ourworldindata.org/democracy','Yönetim biçimlerinin son iki yüzyıldaki yayılışı.']];
 // Kurucu soruların notlarında adı geçen ölçümler. Her biri yayımlanmış kaynakla tek tek karşılaştırıldı (Aralık 2026).
 const SRCQ=[
+ ['Hansen, 1991','https://search.worldcat.org/search?q=The+Athenian+Democracy+in+the+Age+of+Demosthenes','Atina demokrasisinde kura ve seçim.'],
+ ['Forsdyke, 2005','https://doi.org/10.1515/9781400826865','Sürgün, çömlek oyu (ostrakismos) ve demokrasi.'],
+ ['Dalgaard ve ark., 2022','https://econpapers.repec.org/RePEc:eee:jcecon:v:50:y:2022:i:4:p:896-916','Roma yollarının kalıcı ve kalıcı olmayan etkisi.'],
+ ['Scheve ve Stasavage, 2016','https://news.stanford.edu/stories/2016/04/higher-taxes-rich-driven-mass-mobilizations-changing-beliefs-stanford-expert-says','Zenginin vergisini kitlesel savaş yükseltti (Taxing the Rich).'],
+ ['Freeman ve Medoff, 1984','https://www.nber.org/papers/w0364','Sendikanın iki yüzü: tekel ve ortak ses.'],
+ ['Moser, 2005','https://www.nber.org/papers/w9909','Patent yasaları buluşun miktarını değil yönünü değiştirdi.'],
+ ['Cutler ve Miller, 2005','https://pubmed.ncbi.nlm.nih.gov/15782893/','Temiz su ve ölümlerin düşüşü (düzeltilmiş rakamlarla).'],
+ ['Alesina ve Summers, 1993','https://econpapers.repec.org/RePEc:mcb:jmoncb:v:25:y:1993:i:2:p:151-62','Merkez bankası bağımsızlığı ve enflasyon.'],
+ ['Andersson, 2019','https://doi.org/10.1257/pol.20170144','İsveç karbon vergisi ve ulaşım salımı.'],
+ ['Zuboff, 2019','https://www.sfu.ca/~palys/Zuboff-2018-Ch03-TheDiscoveryOfBehavioralSurplus.pdf','Gözetim kapitalizmi ve davranış artığı (tartışmalı).'],
+ ['Kangas ve ark., 2020','https://stm.fi/en/-/perustulokokeilun-tulokset-tyollisyysvaikutukset-vahaisia-toimeentulo-ja-psyykkinen-terveys-koettiin-paremmaksi','Finlandiya temel gelir deneyi.'],
+ ['Dış Uzay Antlaşması, 1967','https://www.nasa.gov/history/SP-4225/documentation/cooperation/treaty.htm','Gök cisimleri hiçbir devletin egemenliğine geçemez (2. madde).'],
  ['Bentley ve ark., 2012','https://doi.org/10.1073/pnas.1113710109','İlk Avrupa çiftçilerinde kadınların başka yerlerden gelmesi; erkek soyuna bağlı yerleşim.'],
  ['Kuijt ve Finlayson, 2009','https://doi.org/10.1073/pnas.0812764106','Dhra’da tarımdan önce yapılmış ortak ambarlar.'],
  ['Dietrich ve ark., 2012','https://doi.org/10.1017/S0003598X00047840','Göbekli Tepe’de şölen ve ortak kutsal yapı.'],

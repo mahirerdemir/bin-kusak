@@ -111,4 +111,11 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    Rahmstorf 2021), lonca (Ogilvie 2019), vakıf (Kuran 2001), faiz (Rubin 2017), kent özerkliği (Stasavage 2014),
    üniversite (Cantoni ve Yuchtman 2014). Var olan sorulara çok benzeyen iki aday (borç köleliği, tüccara güven) elendi.
    Sonuç: karar veren oyuncu için sakin tur oyun başına ~10'dan ~4'e indi; bu çağlarda en sık soru oyunların en çok
-   %72'sinde çıkıyor; tarih tablosunda sapma yok. Sırada: Bilgelik, Makine, Ağ ve Ufuk çağları.
+   %72'sinde çıkıyor; tarih tablosunda sapma yok.
+16. Aynı turun ikinci yarısı: Bilgelik, Makine, Ağ ve Ufuk çağlarına 12 soru (54 -> 66): kura (Hansen 1991),
+   çömlek oyuyla sürgün (Forsdyke 2005), yollar (Dalgaard ve ark. 2022), zenginin vergisi (Scheve ve Stasavage 2016),
+   sendika (Freeman ve Medoff 1984), patent (Moser 2005), kentin suyu (Cutler ve Miller 2005, düzeltilmiş rakamlar),
+   merkez bankası (Alesina ve Summers 1993), karbon vergisi (Andersson 2019), kişisel veri (Zuboff 2019, tartışmalı),
+   temel gelir (Kangas ve ark. 2020), uzay kaynakları (Dış Uzay Antlaşması 1967). İki oyunun olay benzerliği %47;
+   tarih tablosu sapmadı (1955 demokrasi payı bu ölçümde %27, gürültü aralığında; 1995 rıza ortancası 41 ile 54
+   arasında iki kümeye bölünüyor, ölçümden ölçüme sıçraması sapma değil).
