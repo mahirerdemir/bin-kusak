@@ -45,3 +45,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 let dkBek=null;
 V.yer0=()=>{const d=dcoz(dkBek);return`${head('Bir dünya bağlantısı açtınız')}<p>Bağlantıdaki dünya: <b>${dkBek.toUpperCase()}</b>, ${YER[d.yer].n.toLocaleLowerCase('tr')}. Arkadaşınızla aynı başlangıçtan oynarsınız; sonrası kararlarınıza bağlı.</p><p class="hint">Şu anki oyununuz silinmez: yedeklenir, Halkınız → Kaydı taşı altından geri dönebilirsiniz.</p><div class="act"><button data-x="1">Şimdiki oyuna devam</button><button class="y" id="dkbas">Bu dünyada başla</button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id=='dkbas'&&dkBek){const k=dkBek;dkBek=null;dunyaUyg(k)}});
+// OYUN SONU YÜZLEŞMESİ: tarihin bedeli ve oyuncunun kendi kararlarının bedeli (Frostpunk: "Değdi mi?")
+const buyuk=v=>v>=1e9?(v/1e9).toLocaleString('tr',{maximumFractionDigits:1})+' milyar':v>=1e6?Math.round(v/1e6).toLocaleString('tr')+' milyon':v>=1e3?Math.round(v/1e3).toLocaleString('tr')+' bin':Math.round(v).toLocaleString('tr'),
+ ek2=n=>{const w=sonKelime(n),v=[...w].reverse().find(c=>'aeıioöuü'.includes(c)),u={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v],son='aeıioöuü'.includes(w.slice(-1));return'’'+(son?'s':'')+u+'nd'+('aıou'.includes(v)?'a':'e')};
+function bedel(){const S=s.st||{},R=verdict(s),A=AIMS.find(a=>a[0]==s.aim),Y=S.y||1,sat=[],yl=v=>Math.round(v).toLocaleString('tr');
+ if(S.kul>1000)sat.push(`<b>${buyuk(S.kul)} insan-yılı</b> zorla çalıştırılarak geçti: köleler, borç köleleri, toprağa bağlı köylüler.`);
+ if(S.ac>=30)sat.push(`<b>${yl(S.ac)} yıl</b> boyunca, yani tarihinizin %${Math.max(1,Math.round(S.ac/Y*100))}${ek2(Math.max(1,Math.round(S.ac/Y*100)))} halk kıtlık sınırında yaşadı.`);
+ if(S.sav>=30)sat.push(`<b>${yl(S.sav)} yıl</b> savaşla geçti.`);
+ if(S.vas>=10)sat.push(`<b>${yl(S.vas)} yıl</b> yabancı egemenliği altında haraç ödendi.`);
+ const K=(s.dk||[]).map(d=>{const L=fx(s,d.fx||'').filter(([k,o])=>VN[k]&&o!='*').map(([k,,v])=>[k,v*(d.w||1)]),n=L.filter(x=>x[1]<0&&'AHFSE'.includes(x[0])),p=L.filter(x=>x[1]>0);return{d,n,p,c:n.reduce((a,x)=>a+x[1],0)}}).filter(x=>x.n.length).sort((a,b)=>a.c-b.c).slice(0,4);
+ const fark=A&&R.sc[A[0]]-R.sc.adil>=20?`<p>Ülkünüz için puanınız <b>${r0(R.sc[A[0]])}</b>, ama en kötü durumdakinin payı <b>${r0(R.sc.adil)}</b>. Bu tarihin bedelini en çok en yoksullar ödedi.</p>`:'';
+ if(!sat.length&&!K.length&&!fark)return'';
+ return`<h3>Kimin pahasına?</h3>${sat.length?`<ul class="bd">${sat.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${fark}${K.length?`<p style="margin-top:8px"><b>Kendi kararlarınızın bedeli</b></p><ul class="bd">${K.map(({d,n,p})=>`<li>${yilEk(YEARS[d.t],'de')} “${d.l}” dediniz: ${effL(n)}${p.length?`, karşılığında ${effL(p)}`:''}.</li>`).join('')}</ul>`:''}<p class="idea"><b>Değdi mi?</b> Bu soruya oyun puan vermiyor.</p>`}
