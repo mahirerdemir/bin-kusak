@@ -25,7 +25,7 @@ Derleme adımı ve kütüphane yok: düz HTML, CSS ve JavaScript. Yazı tipleri 
 | dist dosyası | src parçaları | İçerik |
 |---|---|---|
 | `data.js` | `data.js` | Göstergeler, kanunlar (LAWS), düşünceler (IDEAS), çağlar, takvim, çelişki ve uyumlar, ülküler, kaynakça (SRC), tarih tablosu (HIND) |
-| `model.js` | `m1.js` + `worldgen.js` + `m2.js` | Simülasyon. Ekrandan bağımsız, Node'da da çalışır |
+| `model.js` | `m1.js` + `worldgen.js` + `names.js` + `m2.js` | Simülasyon. Ekrandan bağımsız, Node'da da çalışır. `names.js` isimleri tohumdan karma ile üretir, `rnd(s)`'e dokunmaz |
 | `events.js` | `shocks.js` + `qs.js` | Sarsıntılar (39) ve araştırmaya dayalı kurucu sorular (41) |
 | `ui.js` | `u1.js` `p_draw.js` `u2.js` `p_chart.js` `u3.js` `p_inp.js` `u4.js` | Ekranlar, harita çizimi, grafik, dokunma |
 | `map.js`, `index.html` | aynı adla | Altıgen harita, sayfa ve CSS |
