@@ -20,7 +20,10 @@ Başarı ölçütü: çok satmak değil, **hayran kitlesinin bağlılığı** (o
 - Ses yok. Paylaşım yok. İsimli kişi yok: toplum yalnız sayılar ve gruplarla anlatılıyor.
 - Telefon düzeni Aralık 2026'da düzeltildi: harita alanı ~130 pikselden ~480 piksele çıktı.
 
-## 3. Yol haritası (önerilen sıra)
+## 3. Yol haritası
+
+Aralık 2026: sekiz maddenin hepsi ilk sürümüyle uygulandı (isimler `src/names.js`, geri dönüş `fbLine` `src/u3.js`, kronik/kart/dünya kodu/bedel/ses/paket `src/u5.js`, harita `src/map.js`). Sıradaki iş: 3–5 kişilik dışarıdan oyuncu testi ve bulgulara göre ayar.
+
 
 1. **İsimli tarih (apofeni):** Hanedan ve yönetici adları, dört grubun önde gelen kişileri, komşu hükümdarları. Olaylar bu kişiler üzerinden anlatılır ("Hanedanın dördüncü kuşağı..."). Modele değişken eklemez, yalnız anlatım katmanı. *İlişkili ihtiyaç: özerklik, apofeni.*
 2. **Kararın geri dönüşü:** Bir kurucu karar 3–6 tur sonra belirgin bir sonuç doğurunca tur özetinde "Kararınızın sonucu" olarak gösterilir. *Meier: geri bildirim. SDT: yeterlik.*

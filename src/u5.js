@@ -83,3 +83,27 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.ses)sesDegis()});
 // ilk dokunuşta, ses açıksa ortamı başlat (tarayıcılar sesi ancak bir dokunuştan sonra izin verir)
 document.addEventListener('pointerdown',()=>{if(sesAcik()&&!amb)ambBas()},{passive:true});
+// İÇERİK PAKETLERİ: oyuncu kendi kurucu sorularını JSON olarak ekler (biçim: docs/PAKET.md).
+// Model ayarını korumak için yalnız soru eklenir; kanun değiştiren etki (L:) yasak, her etki en çok ±8.
+const PKEY='bin-kusak-paket';let PK=null,pkDon=false;
+function paketDenetle(j){const H=[];let o;try{o=typeof j=='string'?JSON.parse(j):j}catch(e){return{H:['JSON okunamadı: '+e.message]}}
+ if(!o||typeof o!='object')return{H:['Paket bir nesne olmalı.']};const ad=String(o.ad||'').trim().slice(0,40);if(!ad)H.push('"ad" eksik.');const S=Array.isArray(o.sorular)?o.sorular:[];if(!S.length)H.push('"sorular" listesi boş.');if(S.length>60)H.push('En çok 60 soru.');
+ const ids=new Set(),Q=[];S.slice(0,60).forEach((q,i)=>{const n='Soru '+(i+1)+': ',id=String(q.id||'').replace(/[^a-z0-9_]/gi,'').slice(0,24);if(!id)H.push(n+'"id" eksik.');else if(ids.has(id))H.push(n+'"id" tekrar ediyor.');ids.add(id);
+  if(!THEME[q.tema])H.push(n+'"tema" şunlardan biri olmalı: '+Object.keys(THEME).join(', ')+'.');const a=+q.cagdan,b=+q.caga;if(!(a>=0&&b<=7&&a<=b&&Number.isInteger(a)&&Number.isInteger(b)))H.push(n+'"cagdan" ve "caga" 0 ile 7 arasında tam sayı olmalı, cagdan ≤ caga.');
+  for(const k of['soru','metin'])if(!String(q[k]||'').trim())H.push(n+'"'+k+'" eksik.');const O=Array.isArray(q.secenekler)?q.secenekler:[];if(O.length<2||O.length>4)H.push(n+'2 ile 4 seçenek olmalı.');
+  const etk=(t,m)=>{t=String(t||'').trim();if(!t)return'';for(const w of t.split(/\s+/)){const k=w.match(/^([FSAHEDM])([+-])(\d+(\.\d+)?)$/);if(!k){H.push(n+m+': "'+w+'" geçersiz. Biçim: A+3 F-2 (F S A H E D M).');continue}if(+k[3]>8)H.push(n+m+': "'+w+'" en çok 8 olabilir.')}return t};
+  const o2=O.map((x,j)=>[String(x.ad||'').trim().slice(0,60)||(H.push(n+'seçenek '+(j+1)+' adı eksik.'),'?'),etk(x.bir_kez,'seçenek '+(j+1)+' bir_kez'),etk(x.kalici,'seçenek '+(j+1)+' kalici')]);
+  const ag=Math.max(.2,Math.min(3,+q.agirlik||1)),ne=String(q.neden||'').slice(0,200);
+  Q.push({id:'pk_'+id,th:q.tema,a,b,n:esc(String(q.soru).slice(0,90)),x:esc(String(q.metin).slice(0,400)),w:()=>ag,why:()=>esc(ne),o:o2.map(([l,f,z])=>[esc(l),f,z]),i:esc(String(q.arastirma||'Bu soru bir oyuncu paketinden geliyor.').slice(0,600)),kan:'Oyuncu paketi, doğrulanmadı',q:1,pk:esc(ad)})});
+ return{H,P:{ad:esc(ad),yazar:esc(String(o.yazar||'').slice(0,40)),Q,ham:o}}}
+function paketKur(){const i=EV.findIndex(e=>e.pk);if(i>=0)for(let k=EV.length-1;k>=0;k--)if(EV[k].pk)EV.splice(k,1);PK=null;let j=null;try{j=localStorage.getItem(PKEY)}catch(e){}if(!j)return;const r=paketDenetle(j);if(r.H.length)return;PK=r.P;EV.push(...PK.Q)}
+paketKur();
+const ORNEK={ad:'Örnek paket',yazar:'Adınız',sorular:[{id:'su_hakki',tema:'ortak',cagdan:2,caga:5,soru:'Kuraklıkta kuyu kimin?',metin:'Yağmur iki yıldır yağmadı. Köyün tek derin kuyusu bir ailenin tarlasında.',neden:'Kuraklık uzadı.',agirlik:1.2,secenekler:[{ad:'Herkes sırayla çeker',kalici:'S+3 A+2',bir_kez:'F-2'},{ad:'Sahibi satar',kalici:'F+2 A-4',bir_kez:''},{ad:'Yönetim dağıtır',kalici:'D+3 H-2',bir_kez:''}],arastirma:'Elinor Ostrom ortak kaynakların, kullananların kendi koyduğu kurallarla uzun süre yönetilebildiğini gösterdi (Governing the Commons, 1990).',kanit:'Güçlü: çok sayıda saha çalışması'}]};
+V.paket=()=>`${head('İçerik paketi',0)}<p>Kendi kurucu sorularınızı ekleyebilirsiniz. Paket soruları oyunda “oyuncu paketi, doğrulanmadı” diye işaretlenir. Kanun değiştiremez, her etki en çok ±8 olur; böylece modelin tarih ayarı bozulmaz.</p>${PK?`<div class="pv">Yüklü paket: <b>${PK.ad}</b>${PK.yazar?`, ${PK.yazar}`:''}. ${PK.Q.length} soru.</div>`:'<p class="hint">Şu an yüklü paket yok.</p>'}<label>Paket (JSON)<textarea id="pkin" rows="7" spellcheck="false" placeholder='{"ad": "...", "sorular": [...]}'></textarea></label><input type="file" id="pkdosya" accept=".json,application/json" hidden><p class="lks"><button class="lk" id="pkdos">Dosyadan seç</button><button class="lk" id="pkorn">Örnek paketi doldur</button>${PK?'<button class="lk" id="pksil">Paketi kaldır</button>':''}</p><div id="pkerr" class="al bad" hidden></div><div class="act"><button id="pkkap">Kapat</button><button class="y" id="pkyuk">Paketi yükle</button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!s)return;
+ if(b.dataset.paket){pkDon=view?.t=='yer';shut();open({t:'paket'})}
+ else if(b.id=='pkkap'){shut();if(pkDon||s.ph=='yer')show({t:'yer'})}else if(b.id=='pkorn'){$('pkin').value=JSON.stringify(ORNEK,null,2)}
+ else if(b.id=='pkdos'){$('pkdosya').click()}
+ else if(b.id=='pksil'){try{localStorage.removeItem(PKEY)}catch(x){}paketKur();show({t:'paket'},1);toast('Paket kaldırıldı.')}
+ else if(b.id=='pkyuk'){const t=$('pkin').value,r=paketDenetle(t),E=$('pkerr');if(r.H.length){E.innerHTML='<b>Paket yüklenemedi</b><ul>'+r.H.slice(0,8).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';E.hidden=false;return}try{localStorage.setItem(PKEY,JSON.stringify(r.P.ham))}catch(x){}paketKur();show({t:'paket'},1);toast(PK.Q.length+' soru eklendi. Uygun çağ gelince gündeme düşer.')}});
+document.addEventListener('change',e=>{if(e.target.id!='pkdosya')return;const f=e.target.files?.[0];if(!f)return;f.text().then(t=>{$('pkin').value=t})});
