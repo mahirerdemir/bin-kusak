@@ -178,6 +178,11 @@ const HIND={n:'2.000',r:[
  ['Eşitsizlik','Avcıda 12, ilk çiftçide 17, imparatorlukta 72 (0-100 oyun puanı)','Ev büyüklüğü Gini ortancası: avcıda 0,17, bahçecide 0,27, çiftçide 0,35. Yön aynı, ölçekler farklı'],
  ['Avcı nüfusu','km² başına 0,14 kişi','0,01 ile 1 arası, çevreye göre değişir']]};
 const SRC=[
+ ['Tilly, 1985','https://www.cambridge.org/core/books/bringing-the-state-back-in/war-making-and-state-making-as-organized-crime/7A7B3B6577A060D76224F54A4DD0DA4C','Savaş, haraç ve devlet kurmanın birbirini beslemesi. Haraç isteyen komşu olayı buna dayanır.'],
+ ['Walt, 1985','https://muse.jhu.edu/article/446108/summary','Devletler tehdide karşı birleşir. İttifak teklifi olayı.'],
+ ['Fearon, 1995','https://doi.org/10.1017/S0020818300033324','Savaş pahalı olduğundan pazarlık hep mümkündür. Sınır anlaşmazlığı olayı.'],
+ ['Russett ve Oneal, 2001','https://www.cambridge.org/core/journals/perspectives-on-politics/article/triangulating-peace-democracy-interdependence-and-international-organizations-by-bruce-russett-and-john-oneal-new-york-norton-2001-393p-2270-paper/F22E05D5FE3942DB2295312148C159B6','Ticaret yapan devletler arasında çatışma daha seyrek. Tüccar olayı.'],
+ ['ABD Ulusal Akademileri, 2017','https://doi.org/10.17226/23550','Göçün ekonomik etkileri. Kaçanlar olayı.'],
  ['Scheffer ve ark., 2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/','Devletlerin yıkılma riski ilk iki yüzyılda artar, sonra sabitlenir. İktidarın el değiştirmesi buna dayanır.'],
  ['Arbesman, 2011','https://www.gwern.net/doc/history/2011-arbesman.pdf','İmparatorlukların ömür dağılımı. Oyunda iktidar hesabı onar yıllık adımlarla yapılır.'],
  ['Boix, Miller ve Rosato, 2013','https://www.princeton.edu/~cboix/Boix_Miller_Rosato%20--%20Final_CPS.pdf','1800’den bugüne demokratik ülkelerin payı.'],

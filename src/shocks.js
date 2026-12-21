@@ -50,3 +50,34 @@ const EV=[
 ['zihin',7,7,'Uyanan zihin','Bir yapay zekâ kapatılmak istemediğini söylüyor ve bir avukat tutuyor.',W(2.2),[['Haklarını tartışmaya açın','H+6 S-3 B+6'],['O bir araçtır, kapatın','D+3 S+2 H-2 B-4'],['Bağımsız bir kurul sınasın','M+3 B+5']],'Bir varlığın acı çekip çekmediğini dışarıdan bilmek güçtür. Aynı soru hayvanlar için de yüzyıllardır sorulur.',1],
 ['omur',7,7,'Uzayan ömür','Yeni tedaviyle insanlar yüz elli yıl yaşayabilir. Bedeli çok yüksek.',W(2),[['Herkese, sırayla','F-8 M+6 A+5 N+4'],['Ödeyene','A-11 M-6 F+4 B+3'],['Ömrün sınırı kalsın','S+3 H-3 i:gelenek+10']],'Uzun yaşam iktidarın, mirasın ve kuşakların yer değiştirmesini de değiştirir.',1]
 ].map(([id,a,b,n,x,w,o,i,one])=>({id,a,b,n,x,w,o,i,one}));
+// --- Komşulardan gelen olaylar: hangi komşudan geleceği ilişkiye ve güç dengesine bağlı (nb). Etkiler: p ilişki, w savaş, t ticaret, y ittifak.
+const nbP=s=>s.P[s.evp]||{n:'Komşunuz'};
+EV.push(...[
+['harac',2,5,s=>nbP(s).n+' haraç istiyor',s=>nbP(s).n+' elçisi geldi. Her yıl ambarlarınızdan pay istiyorlar; karşılığında sınırınıza dokunmayacaklar. Orduları sizinkinden güçlü.',
+ (s,p,i)=>!s.vas&&!p.ally&&!p.war&&p.rel<25&&pstr(s,p,i)>str(s)*1.15?1.6:0,
+ [['Ödeyin','F-6 D-2 M-3 p+22'],['Reddedin, sınırı tahkim edin','D+3 F-4 M+2 p-20'],['Reddedin ve önce siz vurun','w+1 M+3 S+2']],
+ 'Charles Tilly (1985), erken devletleri koruma karşılığı haraç toplayan örgütlere benzetir: savaş, haraç ve devlet kurmak birbirini besler.'],
+['ittifakq',2,7,s=>nbP(s).n+' ittifak öneriyor',s=>{const p=nbP(s),e=s.P.find((q,j)=>j!=s.evp&&q.met&&!q.dead&&(q.war||q.rel<-30));return p.n+' ortak bir tehdide karşı birlikte durmayı öneriyor'+(e?': '+e.n+'.':'.')+' İttifak sizi onların savaşlarına da çeker.'},
+ (s,p,i)=>!p.ally&&!p.war&&p.rel>5&&s.P.some((q,j)=>j!=i&&q.met&&!q.dead&&(q.war||q.rel<-30))?1.4:0,
+ [['Kabul edin','y+1 p+10 S+2 D-2'],['Yalnız ticaret yapalım','t+1 p+4 F+2'],['Reddedin, kimseye bağlanmayın','p-8 H+2']],
+ 'Stephen Walt (1985), devletlerin en güçlüye değil en çok tehdit edene karşı birleştiğini savunur. Tehdidi güç, yakınlık, saldırı gücü ve niyet belirler.'],
+['gocq',1,7,s=>nbP(s).n+' topraklarından kaçanlar geldi',s=>nbP(s).n+' topraklarında kıtlık ve kargaşa var. Yüzlerce aile sınırınızda bekliyor.',
+ (s,p)=>!p.war&&p.rel>-40?(s.cf<.97?.9:.45):0,
+ [['Kabul edin, toprak verin','N+4 F-3 S-3 B+2 p+8'],['Yalnız çalışabilecekleri alın','N+2 A-3 F+1 p+2'],['Geri çevirin','S+2 M-1 p-8']],
+ 'ABD Ulusal Akademileri’nin 2017 raporu, göçün uzun vadede toplam üretimi artırdığını, ücretlere uzun vadeli etkisinin çok küçük olduğunu, olumsuz etkinin daha çok önceki göçmenlere ve az eğitimli işçilere düştüğünü buldu.'],
+['sinirq',1,6,s=>nbP(s).n+' ile sınır anlaşmazlığı',s=>'Sınırdaki bir vadiyi iki halk da kendi toprağı sayıyor. '+nbP(s).n+' ile sınır boyunda kan döküldü.',
+ (s,p)=>!p.war&&!p.ally&&p.rel<5?1.1:0,
+ [['Pazarlık edin, vadiyi bölüşün','p+12 F-2 S-1'],['Gözdağı verin','p-15 D+3 M+2'],['Savaşın','w+1 S+3']],
+ 'James Fearon (1995): savaş iki taraf için de pahalı olduğundan ikisinin de savaşa tercih edeceği bir anlaşma hep vardır. Savaşı, tarafların gücünü saklaması ve sözlerine güvenilememesi çıkarır.'],
+['tuccarq',1,7,s=>nbP(s).n+' tüccarları kapıda',s=>nbP(s).n+' tüccarları düzenli bir pazar kurmak istiyor. Mal da gelecek, yabancı adetler de.',
+ (s,p)=>!p.trade&&!p.war&&p.rel>-10?(p.ch=='tuccar'?1.5:.9):0,
+ [['Pazar kurulsun','t+1 F+3 B+2 S-2 p+6'],['Yalnız sınır pazarında','F+1 p+2'],['Kapıları kapatın','S+2 B-1 p-5']],
+ 'Russett ve Oneal (2001), 1885-1992 verisiyle, birbiriyle çok ticaret yapan devletlerin aralarında silahlı çatışmanın daha seyrek olduğunu buldu. Barbieri gibi eleştirmenler bu etkiyi daha zayıf buluyor.','Orta: bulgu tartışmalı'],
+['yardimq',1,7,s=>nbP(s).n+' tahıl istiyor',s=>nbP(s).n+' topraklarında hasat yandı. Elçileri ambarlarınızdan yardım istiyor.',
+ (s,p)=>!p.war&&p.rel>-30&&s.F>50?.7:0,
+ [['Bağışlayın','F-5 p+18'],['Satın, karını alın','F+2 A-2 p-3'],['Geri çevirin','S+1 p-10']],
+ 'Marcel Mauss (1925): armağan karşılıksız değildir; almak, karşılık verme yükümlülüğü doğurur ve iki taraf arasında bağ kurar.']
+].map(([id,a,b,n,x,nb,o,i,kan])=>({id,a,b,n,x,nb,w:()=>1,o,i,kan})));
+// Sakin yıllar: sorulacak yeni bir soru kalmadığında gelir; ağırlığı 0, kendiliğinden çekilmez
+EV.push({id:'sakin',a:0,b:7,n:'Sakin yıllar',x:'Gündemde büyük bir soru yok.',w:()=>0,o:[['Olağan işler','']],i:''});
+

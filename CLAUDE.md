@@ -46,6 +46,8 @@ Derleme adımı ve kütüphane yok: düz HTML, CSS ve JavaScript. Yazı tipleri 
 
 ### İçerik biçimi
 Etki dizileri: `F+5 S-3 A*1.2`, kanun getirme `L:kanun1,kanun2` (çağa uyan ilki), düşünce `i:demos+6`, koşul `S>50?F+8:F-6`.
+Komşu olaylarında (`shocks.js` sonundaki `nb` listesi) olayın geldiği komşuya: `p+10` ilişki, `w+1` savaş, `t+1` ticaret, `y+1` ittifak.
+Çekiliş (`draw`): her oyun başında Ateş Çağı sonrası soruların %30u gündemden çıkar (`s.evw`), yanıtlanan soru iki çağ dönmez, soru kalmazsa komşu olayı ya da `sakin` tur gelir.
 Yeni kanun, soru ya da sarsıntı eklemek için çoğu zaman yalnızca `src/data.js`, `src/qs.js` ya da `src/shocks.js` değişir.
 
 ## Komutlar

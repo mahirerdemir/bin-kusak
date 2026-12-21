@@ -91,3 +91,16 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
    Eski kayıtlar açılırken her tur numarası aynı yıla düşen yeni tura taşınır (`toCal2`, u4.js).
    Yönetim düğmesi kalktı; Kanunlar, Fikirler, Dünya ve Halkınız alt çubukta ayrı sekme. Fikirler'in üstündeki sayı
    bakılmamış yeni düşünceleri, Dünya'daki ünlem savaş ya da haracı gösterir ve neden olduğunu yazar.
+14. Olay çeşitliliği (Aralık 2026). Oyuncu "akış çok lineer, olaylar hep aynı" dedi. Ölçüm (her soruyu yanıtlayan
+   oyuncu): her çağın soruları oyunların %85-99'unda çıkıyordu; havuz 73 tura göre küçük. Yapılanlar:
+   - Her oyun başında Ateş Çağı sonrası soruların %30'u gündeme hiç girmez; kalanların ağırlığı oyuna özgü rastgele
+     çarpanla değişir, temel ağırlıklar yassıltıldı (w^0,6).
+   - Yanıtlanan soru iki çağ geçmeden dönmez; açık kalan soru kısa bir aradan sonra dönebilir.
+   - Komşulardan gelen altı olay: haraç isteği (Tilly 1985), ittifak teklifi (Walt 1985), kaçanlar (ABD Ulusal
+     Akademileri 2017), sınır anlaşmazlığı (Fearon 1995), tüccarlar (Russett ve Oneal 2001), yardım isteği
+     (Mauss 1925). Hangi komşudan geleceği ilişki ve güç dengesine göre seçilir; seçim o komşuyla ilişkiyi
+     değiştirir, savaş, ticaret ya da ittifak başlatabilir.
+   - Soru kalmadığında tur komşu olayıyla ya da "sakin yıllar"la geçer (oyuncu kanun ve dış adımla uğraşır).
+   Sonuç: en sık soru oyunların %55-67'sinde çıkıyor; art arda iki oyunun olay ortaklığı %67'den %53'e indi;
+   karar veren oyuncu oyun başına ~10 komşu olayı ve ~10 sakin tur görür. Oyuncusuz tarih tablosu değişmedi.
+   Kalıcı çözüm daha çok araştırmaya dayalı soru yazmaktır (havuz: çağ başına 12-16 soru).
