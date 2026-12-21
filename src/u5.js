@@ -1,0 +1,47 @@
+// KRONİK, SONUÇ KARTI, DÜNYA KODU (docs/OYNANIS.md, madde 3)
+// Kronik: günlükten dönüm noktalarını seçer (hikâye ayıklama). Kart: paylaşılabilir görsel. Dünya kodu: aynı başlangıcı arkadaşla oynamak.
+const YK={yamac:'YAM',ova:'OVA',kiyi:'KIY',orman:'ORM'},dkod=()=>YK[s.yer]+'-'+((s.seed0??s.seed)>>>0).toString(36).toUpperCase(),
+ dcoz=t=>{const m=String(t||'').trim().toUpperCase().match(/^(YAM|OVA|KIY|ORM)[-\s]?([0-9A-Z]{1,7})$/);if(!m)return null;const n=parseInt(m[2],36);if(!(n>0&&n<4294967296))return null;return{yer:Object.keys(YK).find(k=>YK[k]==m[1]),seed:n}},
+ SITE='https://mahirerdemir.github.io/bin-kusak/',dlink=()=>SITE+'?dunya='+dkod();
+// Bir günlük satırından kronik maddeleri: [önem, metin]
+function krMad(l){const M=[],T=x=>x.replace(/ Kanunların uygulanışı gevşedi\./,'');if(/ (Siz|siz) “/.test(l.head))M.push([3,l.head.replace(/ Siz “/,' “').replace(/: siz “/,': “').replace(/” dediniz$/,'” dediniz')+'.']);
+ for(const n of l.news||[]){let m;if(/Çağı başladı\./.test(n))M.push([6,n.split('.')[0]+'.']);
+  else if(m=n.match(/^İktidar el değiştirdi: (.+?) (\d+) yıl sonra düştü/)){if(+m[2]>=250)M.push([4,`${m[1]} ${m[2]} yıl sürdükten sonra düştü.`])}
+  else if(m=n.match(/Salgında nüfusun yaklaşık %(\d+)/)){if(+m[1]>=10)M.push([4,n])}
+  else if(/sizi fethetti|egemenliği sona erdi|size savaş açtı|halkına savaş açtı|Seçimle gelen|Ordu yönetime|zorla çalıştırılıyor|Zorla çalıştırma büyük|kâğıtta kaldı|İklim kötüleşti/.test(n))M.push([4,T(n)])}
+ if(l.tail&&/çöktü|yok oldu|söndü/.test(l.tail))M.push([5,l.tail]);return M}
+function kronik(){const L=[...s.log].reverse(),E={};for(const l of L){const e=(s.hist[l.t]||[])[8]??s.era;for(const[w,x]of krMad(l))(E[e]=E[e]||[]).push({t:l.t,w,x})}
+ const D=[...(s.dyns||[])],uz=D.sort((a,b)=>(b.to-b.from)-(a.to-a.from))[0],P=[];
+ P.push(`${esc(s.ad)}, ${yil(YEARS[0])} ile ${yil(YEARS[Math.min(s.t,YEARS.length-1)])} arasında yaşadı.`);
+ if(s.dyns?.length)P.push(`${s.dyns.length+1} yönetim gördü${uz?`; en uzun soluklusu ${dynLabel(s,uz)} oldu, ${uz.to-uz.from} yıl sürdü`:''}.`);
+ P.push(s.col?`Düzeni ${s.col} kez çöktü.`:'Düzeni hiç çökmedi.');if(s.vasN)P.push(`${s.vasN} kez yabancı egemenliğine girdi.`);if(s.demF)P.push(`Demokrasisini ${s.demF} kez yitirdi.`);
+ return`<p>${P.join(' ')}</p>${Object.keys(E).sort((a,b)=>a-b).map(e=>{const A=E[e],k=A.filter(x=>x.w>=5),r=A.filter(x=>x.w<5).sort((a,b)=>b.w-a.w||a.t-b.t).slice(0,Math.max(0,6-k.length)),S=[...k,...r].sort((a,b)=>a.t-b.t);
+  return S.length?`<h3>${ERAS[e].n}</h3><ol class="kr">${S.map(x=>`<li><b>${yr(x.t)}</b> ${x.x}</li>`).join('')}</ol>`:''}).join('')}`}
+// Paylaşılabilir sonuç kartı (1080×1350). Yazı tipi yüklenmemişse sistem yazı tipine düşer.
+function kartCiz(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F=(w,z)=>`${w} ${z}px Gabarito, Figtree, system-ui, sans-serif`,R=verdict(s),A=AIMS.find(a=>a[0]==s.aim);
+ g.fillStyle='#2a121b';g.fillRect(0,0,W,H);g.fillStyle='#c8321f';g.fillRect(0,0,W,14);
+ const T=(t,x,y,f,col='#fff3d6',al='left')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
+ const sar=(t,x,y,mw,f,lh,col)=>{g.font=f;const w=t.split(' ');let l='',yy=y;for(const k of w){const z=l?l+' '+k:k;if(g.measureText(z).width>mw&&l){T(l,x,yy,f,col);l=k;yy+=lh}else l=z}if(l)T(l,x,yy,f,col);return yy+lh};
+ T('BİN KUŞAK',80,110,F(700,38),'#f6c445');T(s.ad,80,190,F(700,72));
+ T(`${yil(YEARS[0])} – ${yil(YEARS[Math.min(s.t,YEARS.length-1)])}${s.over?'':' (sürüyor)'}`,80,250,F(400,34),'#f6d9a8');
+ let y=330;const D=[...(s.dyns||[])].sort((a,b)=>(b.to-b.from)-(a.to-a.from))[0],sat=[`${num(s.N)} insan, ${regs(s).length} bölge, ${ERAS[s.era].n}`,s.dyns?.length?`${s.dyns.length+1} yönetim. En uzunu ${dynLabel(s,D)}, ${D.to-D.from} yıl`:'',s.col?`Düzen ${s.col} kez çöktü`:'Düzen hiç çökmedi',s.vasN?`${s.vasN} kez fethedildi`:'',A?`Ülkü: ${low(A[1])}, ${r0(R.sc[A[0]])} / 100`:''].filter(Boolean);
+ for(const x of sat)y=sar(x,80,y,W-160,F(400,38),52)+6;
+ y+=30;T('Dört felsefe aynı tarihe bakıyor',80,y,F(700,34),'#f6c445');y+=40;
+ for(const[n,x]of R.b){T(n,80,y+34,F(400,32));g.fillStyle='#4a2433';g.fillRect(560,y+10,420,30);g.fillStyle='#7fd6a6';g.fillRect(560,y+10,420*Math.max(0,Math.min(100,x))/100,30);T(String(r0(x)),1000,y+36,F(700,32),'#fff3d6','right');y+=64}
+ const Hs=s.hist;if(Hs.length>2){const x0=80,x1=W-80,y0=y+40,y1=y0+170,X=i=>x0+i/(Hs.length-1)*(x1-x0),Y=v=>y1-v/100*(y1-y0);g.strokeStyle='#fff3d633';g.lineWidth=2;g.strokeRect(x0,y0,x1-x0,y1-y0);
+  for(const[i,col]of[[4,'#f6c445'],[5,'#ff7a5c'],[6,'#7fd6a6']]){g.strokeStyle=col;g.lineWidth=5;g.beginPath();Hs.forEach((h,j)=>{j?g.lineTo(X(j),Y(h[i])):g.moveTo(X(j),Y(h[i]))});g.stroke()}
+  T('Rıza',x0,y1+40,F(400,26),'#f6c445');T('Adalet',x0+120,y1+40,F(400,26),'#ff7a5c');T('Özgürlük',x0+270,y1+40,F(400,26),'#7fd6a6');y=y1+60}
+ T('Aynı dünyada oyna: '+dkod(),80,H-110,F(700,36),'#f6c445');T(SITE.replace('https://',''),80,H-60,F(400,30),'#f6d9a8');return c}
+async function kartPaylas(){const c=kartCiz(),b=await new Promise(r=>c.toBlob(r,'image/png')),ad=(s.ad||'bin-kusak').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'bin-kusak',f=new File([b],ad+'.png',{type:'image/png'}),txt=`${s.ad}: ${ERAS[s.era].n}, ${s.col?`düzen ${s.col} kez çöktü`:'düzen hiç çökmedi'}. Aynı dünyada oyna: ${dlink()}`;
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Bin Kuşak',text:txt});return}}catch(e){if(e.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Kart indirildi.')}
+V.kronik=()=>`${head('Halkınızın tarihi')}${kronik()}<div class="act"><button data-x="1">Kapat</button><button class="y" data-kart="1">Kartı paylaş</button></div>`;
+// Dünya kodu: başlangıç ekranında girilir ya da ?dunya= bağlantısıyla gelir
+const dunyaUyg=k=>{const d=dcoz(k);if(!d){const E=$('dkerr');if(E){E.hidden=false;E.textContent='Kod çözülemedi. Örnek: OVA-1Z4K9Q'}return}try{localStorage.setItem(OLD,JSON.stringify(s))}catch(e){}const o=s;s=fresh(d.seed,d.yer,o?.ad);s.ph='yer';s.co=o?.co||{};s.noco=o?.noco;s.zor=o?.zor||0;hud();build(1);save();show({t:'yer'},1);toast('Arkadaşınızın dünyası yüklendi: '+YER[d.yer].n+'.')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!s)return;const D=b.dataset;
+ if(D.kronik){shut();open({t:'kronik'})}else if(D.kart){kartPaylas()}
+ else if(b.id=='dkkopy'){const t=dlink();(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Bağlantı kopyalandı.'),()=>toast(t))}
+ else if(b.id=='dkuyg')dunyaUyg($('dkin')?.value)});
+let dkBek=null;
+V.yer0=()=>{const d=dcoz(dkBek);return`${head('Bir dünya bağlantısı açtınız')}<p>Bağlantıdaki dünya: <b>${dkBek.toUpperCase()}</b>, ${YER[d.yer].n.toLocaleLowerCase('tr')}. Arkadaşınızla aynı başlangıçtan oynarsınız; sonrası kararlarınıza bağlı.</p><p class="hint">Şu anki oyununuz silinmez: yedeklenir, Halkınız → Kaydı taşı altından geri dönebilirsiniz.</p><div class="act"><button data-x="1">Şimdiki oyuna devam</button><button class="y" id="dkbas">Bu dünyada başla</button></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id=='dkbas'&&dkBek){const k=dkBek;dkBek=null;dunyaUyg(k)}});
