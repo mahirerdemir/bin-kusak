@@ -155,6 +155,9 @@ const IDEAS=[
 ['kamusal','Kamusal akıl',6,'demok acik esithak','uzman algoritma sansur',s=>s.H>45,'Doğru karar, herkesin konuşabildiği yerde çıkar.','Jürgen Habermas meşruiyeti açık ve eşit tartışmaya dayandırır.'],
 ['otesi','İnsan ötesi',7,'gen algoritma yildiz','dongu veri',s=>1,'Beden ve ölüm aşılacak birer sınırdır.','Transhümanistler insanı teknolojiyle geliştirmeyi savunur. Eleştirenler eşitsizlik ve kimlik kaybından korkar.'],
 ['yarin','Gelecek kuşakların hakkı',7,'dongu karbon temiz park','petrol yildiz nukleer',s=>1,'Henüz doğmamış olanların da oyu sayılsın.','Hans Jonas teknoloji çağında sorumluluğun geleceğe uzanması gerektiğini yazdı.']];
+// Modern düşüncelerin dünyada ortaya çıktığı yıl: düşünce notunda adı geçen eserin ya da olayın yılı.
+// Bu yıldan sonra düşünce komşular ve ticaret yoluyla toplumlara yayılır (Gleditsch ve Ward, 2006). Ekranda gösterilmez.
+const IDEAY={sozlesme:1651/* Hobbes, Leviathan */,piyasa:1776/* Smith, Ulusların Zenginliği */,sosyalizm:1848/* Marx ve Engels, Manifesto */,ulus:1789/* Fransız Devrimi */,esitlik:1792/* Wollstonecraft */,kaldirma:1791/* Haiti Devrimi */,fayda:1789/* Bentham */,gelenek:1790/* Burke */,devletsiz:1902/* Kropotkin */,cevre:1962/* Carson */,sosyaldevlet:1971/* Rawls */,asgari:1944/* Hayek */,somurge:1961/* Fanon */,gozetim:1951/* Arendt */,kamusal:1962/* Habermas */,yarin:1979/* Jonas */};
 // Ülküler: oyuncunun kendi zafer tanımı
 const AIMS=[['adil','Adil toplum','En yoksulun da karnı tok, başı dik olsun','Adalet ve Geçim'],['ozgur','Özgür toplum','Kimse kimsenin kulu olmasın','Özgürlük'],['kalici','Kalıcı düzen','Düzen kuşaklar boyu çökmesin','Rıza, Birlik ve çöküş yaşamamak'],['bilge','Bilgi uygarlığı','Bilinmeyen bilinir olsun','çağlara erken ulaşmak'],['doga','Doğayla denge','Dünya bulunduğu gibi bırakılsın','Doğa ve az ısınma'],['buyuk','Büyük güç','Adımızı dünya bilsin','bölge sayısı, nüfus ve Devlet']];
 

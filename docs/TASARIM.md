@@ -39,14 +39,10 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 
 ## Bilinen sapmalar ve doğrulanmamış noktalar
 - 1955'te demokrasi payı düşük (%22, tarihte %30-40): sanayi çağında rejim neredeyse yalnızca çöküşle değişiyor, barışçıl geçiş ve sömürgelerin bağımsızlığı modelde yok.
-- Modern düşünceler çok az yaygınlaşıyor (Aralık 2026 ölçümü, 400 tarih): 1995'te toplumların yalnız %9'unda Toplum sözleşmesi,
-  %4'ünde Ulus fikri, %2'sinde Köleliğe son 'yaygın' (>=%25). Nedeni: düşünceler yalnız toplum içinde, tur başına sabit hızla
-  büyüyor; aynı anda üç düşünce sınırı ve atılan düşüncenin geri dönmemesi bir çağa ancak iki üç yeni düşünce sığdırıyor.
-  Kanunlar düşünceye bağlı olduğu için anayasal cumhuriyet çöküş dışında seçilemiyor; 1955 demokrasi payının düşüklüğünün
-  bir nedeni bu. Komşudan yayılma denendi (Gleditsch ve Ward 2006): düşünceler yaygınlaştı ama 1955 payı değişmedi
-  (Makine Çağı toplumlarında güç dengesi imparatorluktan yana) ve Köleliğe son 1760'ta %99'a çıktı; geri alındı.
-  Düzeltilen: yeni düşünce gelince önce eski çağın düşüncesi çıkar (önceden %12'deki yeni düşünce %95'teki eski düşünceyle
-  aynı puanı alıp atılıyordu). Tarih tablosuna etkisi gürültü içinde.
+- 1955 demokrasi payı hâlâ düşük (%20). Düşünce yayılması düzeltildikten sonra (aşağıda) anayasal cumhuriyet seçilebilir
+  hâle geldi, ama Makine Çağı imparatorluklarında grupların güç dengesi ona 20-30 puan karşı. Tarihte barışçıl
+  demokratikleşmeyi sanayileşmeyle güçlenen işçi sınıfı ve orta sınıf zorladı (Rueschemeyer, Stephens ve Stephens 1992;
+  Moore 1966); modelde bu güç kayması yok. Eklemek güç dengesinin temelini değiştirir.
 - Kadın erkek tam eşitlik 1995'te %8: tarihte 2022'de bile %7. Erken geliyor.
 - Sanayi çağında nüfus toprağın beslediğinin ortanca 1,2-1,6 katı (fazlası dışarıdan); verim artışı (`YLD`) FAO tahıl verimi eğilimine göre kaba ayardır.
 - Fethedilme (%68) ve demokrasinin en az bir kez yıkılması (%78) oranları için karşılaştırılabilir veri bulunamadı.
@@ -70,3 +66,9 @@ Amaç kazanmak değil, seçilen bir ülkü doğrultusunda gerçekçi bir tarih y
 9. Arayüz Civilization örneğiyle yeniden düzenlendi (Aralık 2026): sol üstte kurallar listesi, sağ altta olay akışı
    (komşuların çağ geçişleri dahil), alt çubukta tek Yönetim düğmesi ve sekmeli panel (Kanunlar, Fikirler, Dünya, Halkınız).
    Haritadaki kanun etiketleri kalktı. Telefonda iki panel de katlanabilir.
+10. Modern düşüncelerin yayılması (Aralık 2026): önceden düşünceler yalnız toplum içinde büyüyordu; 1995'te toplumların
+   yalnız %9'unda Toplum sözleşmesi, %2'sinde Köleliğe son yaygındı. Artık her modern düşüncenin dünyada doğduğu yıl
+   (notunda adı geçen eser ya da olay: Leviathan 1651, Manifesto 1848...) `IDEAY` içinde; o yıldan sonra komşu ve ticaret
+   ortağı sayısıyla orantılı olasılıkla öğrenilir (Gleditsch ve Ward 2006). Sonuç: Toplum sözleşmesi 1890'da %94, Sınıf
+   bilinci 1955'te %63, Ulus fikri 1955'te %87. Tarih tablosunun geri kalanı ölçüm gürültüsü içinde değişmedi.
+   Ayrıca yeni düşünce gelince önce eski çağın düşüncesi yarıştan çıkar.

@@ -157,6 +157,8 @@ function step(s){const W=wo(s),b={N:s.N,B:s.B};for(const k in VN)b[k]=s[k];const
  // 3. düşünceler: aynı anda en çok üç
  for(const k of Object.keys(s.ideas)){const I=IDEA[k],v=s.ideas[k],st=s.tut[k]||0,old=s.era-I.a>2?-6:s.era-I.a>1?-2:0;let g=(I.w(s)?4:-3)+(s.H-45)*.06+old+(I.pro.some(p=>lawOn(s,p))?1.5:0)-Math.max(0,v-70)*.2+st*7;if(st<0)sh('H','Bastırılan düşünce',-4);
   s.ideas[k]=cl(v+g);if(s.ideas[k]>=25&&!s.known[k]){s.known[k]=1;const u=LAWS.filter(l=>l[8]==k&&l[3]<=s.era).map(l=>low(l[2]));news.push('“'+I.n+'” yaygınlaştı.'+(u.length?' Yeni kanun açıldı: '+u.join(', ')+'.':''))}if(s.ideas[k]<3){delete s.ideas[k];delete s.tut[k]}}
+ // Dünyada doğmuş modern düşünceler komşular ve ticaret ortakları üzerinden öğrenilir
+ {const y=YEARS[s.t]??2235,c=s.P.filter(p=>p.met&&!p.dead).length+s.P.filter(p=>p.trade&&!p.dead).length;if(c)for(const k in IDEAY){const I=IDEA[k];if(s.known[k]||s.era<I.a-1)continue;const W=cl((y-IDEAY[k])/40,0,1);if(W&&rnd(s)<1-Math.exp(-.0025*c*W*yrs)){s.known[k]=1;const u=LAWS.filter(l=>l[8]==k&&l[3]<=s.era).map(l=>low(l[2]));news.push('“'+I.n+'” komşulardan yayıldı.'+(u.length?' Yeni kanun açıldı: '+u.join(', ')+'.':''))}}}
  if(s.t>=3){const C=Object.keys(IDEA).filter(k=>!s.ideas[k]&&IDEA[k].a<=s.era&&s.era-IDEA[k].a<2&&!(s.gone||{})[k]&&IDEA[k].w(s));const n=Object.keys(s.ideas);if(C.length&&rnd(s)<(n.length<2?.6:.28)){const k=C[Math.floor(rnd(s)*C.length)];if(n.length>=3){const o=n.sort((a,b)=>IDEA[a].a-IDEA[b].a||s.ideas[a]-s.ideas[b])[0];if(s.era>IDEA[o].a||s.ideas[o]<20){delete s.ideas[o];delete s.tut[o];(s.gone=s.gone||{})[o]=1;s.ideas[k]=10}}else s.ideas[k]=10;if(s.ideas[k])news.push('Yeni düşünce: '+IDEA[k].n+'.')}}
  // 4. göstergeler gidişatına yaklaşır
  if(s.laws.yon!=s.yon0){s.yon0=s.laws.yon;s.yonAt=s.t}

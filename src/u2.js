@@ -35,6 +35,7 @@ function fitFeed(){const d=$('dip'),f=$('feed');f.style.maxHeight='';if(d.hidden
 // Sağ alt: olay akışı. Sizin halkınızın ve komşuların yaptıkları, en yenisi üstte.
 // Akıştaki bir satırın açıklaması: geçen düşünce, kanun, çağ ve komşu adlarından çıkarılır (fareyle üstüne gelince görünür)
 const TIPS=[[/^Yeni düşünce/,'Halkta yeni bir düşünce doğdu. Toplumda aynı anda en çok üç düşünce yarışır. Yönetim panelinin Fikirler sekmesinden onu destekleyebilir, serbest bırakabilir ya da bastırabilirsiniz.'],
+ [/komşulardan yayıldı/,'Bu düşünce dünyada doğdu ve komşularınız ile ticaret ortaklarınız üzerinden halkınıza ulaştı. Bağlı olduğu kanunlar artık seçilebilir. Ne kadar çok komşunuz ve ticaretiniz varsa yeni düşünceler o kadar çabuk gelir.'],
  [/yaygınlaştı/,'Bu düşünce halkın dörtte birine yayıldı. İstediği kanunlar artık rıza getirir, karşı olduğu kanunlar rıza götürür. Bağlı olduğu kanunlar da açılır.'],
  [/isyanın eşiğinde/,'Rıza isyan çizgisinin altına düştü. Bir tur daha altında kalırsa düzen çöker, ana kurallarınız ve bölgeleriniz tehlikeye girer.'],
  [/^Düzen çöktü/,'Rıza iki tur isyan çizgisinin altında kaldı. Düzen yıkıldı, bazı bölgeler koptu, yerine toplumun güç dengesinin seçtiği düzen kuruldu.'],
